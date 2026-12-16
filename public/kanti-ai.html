@@ -187,6 +187,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         <!-- Right Actions -->
         <div class="flex items-center gap-gutter-sm shrink-0">
+          <button id="lang-toggle" type="button" aria-label="Toggle language between English and Nepali" title="English / नेपाली" class="inline-flex shrink-0 items-center h-9 p-0.5 rounded-full bg-primary/90 border border-on-primary/30 text-label-sm font-label focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors duration-state-change">
+            <span id="lang-opt-en" class="px-2 py-1 rounded-full bg-accent text-on-accent transition-colors">EN</span>
+            <span id="lang-opt-ne" class="px-2 py-1 rounded-full text-on-primary transition-colors">ने</span>
+          </button>
           <button id="clear-chat-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded bg-surface-container-lowest text-primary border border-accent/60 font-label text-label-sm hover:bg-accent-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent whitespace-nowrap shrink-0">
             <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">refresh</span>
             <span>Clear Chat</span>
@@ -201,17 +205,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <!-- Main Chat-Only Workspace -->
     <main class="flex-1 max-w-4xl w-full mx-auto px-gutter-md md:px-gutter-xl py-gutter-lg lg:py-gutter-xl">
       <section aria-label="Kanti AI Chat">
-        <div class="rounded-md bg-surface-container-lowest border border-outline-variant shadow-md flex flex-col min-h-[560px] lg:min-h-[620px] overflow-hidden">
+        <div class="rounded-md bg-surface-container-lowest border border-outline-variant shadow-md flex flex-col h-[560px] lg:h-[620px] overflow-hidden">
 
             <!-- Chatbot Panel Header -->
-            <div class="px-gutter-lg py-gutter-md bg-primary text-on-primary border-b border-secondary flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div class="shrink-0 px-gutter-lg py-gutter-md bg-primary text-on-primary border-b border-secondary flex flex-wrap items-center justify-between gap-gutter-sm">
               <div class="flex items-center gap-gutter-sm">
                 <div class="w-9 h-9 rounded-full bg-accent text-on-accent flex items-center justify-center shrink-0 shadow-sm">
                   <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
                 </div>
                 <div class="flex flex-col">
-                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-primary">Kanti Study Desk</span>
-                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-accent-container">Answers school &amp; academic questions only</span>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-primary">Kanti School Assistant</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-accent-container">Official Virtual School Assistant · English &amp; नेपाली</span>
                 </div>
               </div>
               <div class="flex items-center gap-gutter-sm shrink-0">
@@ -227,35 +231,46 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
 
             <!-- Scrollable Chat Messages Area -->
-            <div id="chat-messages" class="flex-1 overflow-y-auto p-gutter-lg flex flex-col gap-gutter-md max-h-[460px] bg-surface" aria-live="polite">
+            <div id="chat-messages" class="flex-1 min-h-0 overflow-y-auto p-gutter-lg flex flex-col gap-gutter-md bg-surface" aria-live="polite">
               <!-- Initial Welcome Message from Kanti -->
               <div class="flex items-start gap-gutter-sm max-w-[88%]" data-kanti-message="true">
                 <div class="w-7 h-7 rounded-full bg-primary text-accent flex items-center justify-center shrink-0 mt-0.5">
                   <span class="material-symbols-outlined text-body-md" aria-hidden="true">school</span>
                 </div>
-                <div class="rounded bg-surface-container-lowest border border-outline-variant p-gutter-md flex flex-col gap-gutter-xs shadow-sm">
+                <div class="rounded bg-surface-container-lowest border border-outline-variant p-gutter-md flex flex-col gap-gutter-sm shadow-sm">
                   <div class="flex items-center gap-gutter-sm">
                     <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Kanti AI</span>
-                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-accent-dark">School Tutor</span>
                   </div>
                   <p data-kanti-speech="true" data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
-                    Namaste! I am Kanti AI. I will help you with school-related questions only, not any other thing rather than this.
+                    Hi, I am Kanti AI. Ask me questions related to school.
                   </p>
                 </div>
               </div>
             </div>
 
             <!-- Typing Indicator (hidden by default) -->
-            <div id="typing-indicator" hidden class="px-gutter-lg py-gutter-sm bg-surface border-t border-outline-variant/60 flex items-center gap-gutter-sm">
+            <div id="typing-indicator" hidden class="shrink-0 px-gutter-lg py-gutter-sm bg-surface border-t border-outline-variant/60 flex items-center gap-gutter-sm">
               <span class="material-symbols-outlined text-body-md text-accent-dark" aria-hidden="true">more_horiz</span>
               <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Kanti is checking your school question...</span>
             </div>
 
+            <!-- Quick Suggestion Buttons -->
+            <div class="shrink-0 px-gutter-md py-2.5 bg-surface-container-low border-t border-outline-variant flex items-center gap-2 overflow-x-auto">
+              <button type="button" data-prompt="Tell me about Kanti Secondary School" class="quick-prompt-btn shrink-0 px-3 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant font-label text-label-sm text-on-surface hover:border-primary hover:bg-secondary-container transition-colors">About Our School</button>
+              <button type="button" data-prompt="What academic programs and +2 streams are offered?" class="quick-prompt-btn shrink-0 px-3 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant font-label text-label-sm text-on-surface hover:border-primary hover:bg-secondary-container transition-colors">Academic Programs</button>
+              <button type="button" data-prompt="How can I apply for admission?" class="quick-prompt-btn shrink-0 px-3 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant font-label text-label-sm text-on-surface hover:border-primary hover:bg-secondary-container transition-colors">Admission Information</button>
+              <button type="button" data-prompt="What scholarships are available?" class="quick-prompt-btn shrink-0 px-3 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant font-label text-label-sm text-on-surface hover:border-primary hover:bg-secondary-container transition-colors">Scholarships</button>
+              <button type="button" data-prompt="What facilities does the school have?" class="quick-prompt-btn shrink-0 px-3 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant font-label text-label-sm text-on-surface hover:border-primary hover:bg-secondary-container transition-colors">School Facilities</button>
+              <button type="button" data-prompt="Tell me about SEE and NEB examinations" class="quick-prompt-btn shrink-0 px-3 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant font-label text-label-sm text-on-surface hover:border-primary hover:bg-secondary-container transition-colors">Examination Information</button>
+              <button type="button" data-prompt="Where can I check school notices?" class="quick-prompt-btn shrink-0 px-3 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant font-label text-label-sm text-on-surface hover:border-primary hover:bg-secondary-container transition-colors">School Notices</button>
+              <button type="button" data-prompt="How can I contact the school administration?" class="quick-prompt-btn shrink-0 px-3 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant font-label text-label-sm text-on-surface hover:border-primary hover:bg-secondary-container transition-colors">Contact Administration</button>
+            </div>
+
             <!-- Chat Input Composer -->
-            <form id="chat-form" class="p-gutter-md border-t border-outline-variant bg-surface-container-low flex flex-col gap-gutter-sm">
+            <form id="chat-form" class="shrink-0 p-gutter-md border-t border-outline-variant bg-surface-container-low flex flex-col gap-gutter-sm">
               <div class="flex items-center gap-gutter-sm">
                 <label for="chat-input" class="sr-only">Ask Kanti a school question</label>
-                <input id="chat-input" type="text" autocomplete="off" placeholder="Ask a school question (e.g., Solve 3x - 4 = 11, or Principal photo)..." class="min-w-0 flex-1 rounded bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant">
+                <input id="chat-input" type="text" autocomplete="off" placeholder="Ask a question about Kanti School in English or नेपाली..." class="min-w-0 flex-1 rounded bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant">
                 <!-- COMPONENT: button-icon -->
                 <button id="send-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="submit" aria-label="Send message" class="inline-flex items-center justify-center w-10 h-10 rounded bg-primary text-on-primary border border-primary hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent shrink-0">
                   <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_upward</span>
@@ -271,8 +286,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </div>
             </form>
 
-          </div>
-        </section>
+        </div>
+      </section>
     </main>
 
     <!-- Shared School Footer -->
@@ -321,7 +336,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <p class="font-body text-body-md text-on-primary">Tel: <a href="tel:+97771540135" class="hover:text-accent">+977-71-540135</a></p>
           <p class="font-body text-body-md text-on-primary">Mobile: <a href="tel:+9779847071211" class="hover:text-accent">+977-9847071211</a></p>
           <p class="font-body text-body-md text-on-primary">Email: <a href="mailto:kantihss@gmail.com" class="hover:text-accent">kantihss@gmail.com</a></p>
-          <p class="font-body text-body-md text-on-primary">Web: <a href="https://kanti.edu.np/" target="_blank" rel="noopener noreferrer" class="hover:text-accent">kanti.edu.np</a></p>
+          <p class="font-body text-body-md text-on-primary">Web: <a href="https://kanti-secondary-school.onrender.com" target="_blank" rel="noopener noreferrer" class="hover:text-accent">kanti-secondary-school.onrender.com</a></p>
           <a href="https://www.facebook.com/kantihss" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-accent hover:text-accent-container mt-gutter-xs">
             <span>Official Facebook Page</span>
             <span class="material-symbols-outlined text-[16px]" aria-hidden="true">open_in_new</span>
@@ -382,371 +397,423 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       let isAnalyzing = false;
       let analysisTimers = [];
 
-      // Explicit non-school keywords to catch off-topic requests reliably
+
+      const KANTI_SYSTEM_CONTEXT = `You are Kanti School Assistant, the official virtual information assistant of Kanti Secondary School (कान्ति माध्यमिक विद्यालय), a government community school in Butwal-4, Rupandehi, Lumbini Province, Nepal, established in 2010 B.S. (1953 A.D.). Education: Nursery/Montessori to Grade 12. Motto: "विद्या ददाति विनयम्" (Education gives humility). +2 Streams (NEB): Science, Management, Humanities, Education. SEE at Grade 10. Facilities: Library, Computer Lab, Science Labs (Physics, Chemistry, Biology), Sports & Playground, Multimedia, Sanitation; Hostel, Bus/Transport, Internet, and Canteen (confirm current availability with administration). Contact: +977-71-540135, +977-9847071211, kantihss@gmail.com, https://kanti-secondary-school.onrender.com. Never invent unverified dates, fees, scholarship amounts, or staff contacts. Respond in the user's language (English, Nepali, or Nepali-English).`;
+
+      let chatHistory = [];
+      let lastTopic = null;
+
+      function detectLang(text) {
+        if (/[\u0900-\u097F]/.test(text)) return 'ne';
+        const romanNe = /\b(kaha|kahile|kati|kasari|kun|kasto|ke|ko|hunuhuncha|huncha|paincha|paidaina|xa|cha|chha|ho|mero|tapai|padhai|bharti|bharna|pariksha|chhatrabritti|suvidha|shulka|namaste|namaskar)\b/i;
+        if (romanNe.test(text)) return 'ne';
+        return 'en';
+      }
+
       const offTopicKeywords = [
-        'pizza', 'recipe', 'cook', 'cooking', 'pasta', 'burger', 'biryani', 'cake', 'bake', 'food',
+        'pizza', 'recipe', 'cook', 'cooking', 'pasta', 'burger', 'biryani', 'cake', 'bake',
         'movie', 'netflix', 'celebrity', 'actor', 'actress', 'song', 'lyrics', 'concert', 'kpop',
-        'cricket', 'football', 'ipl', 'nba', 'fifa', 'betting', 'casino', 'poker',
-        'crypto', 'bitcoin', 'stock market', 'trading', 'forex', 'nft',
-        'game', 'pubg', 'fortnite', 'valorant', 'minecraft', 'gta', 'ps5',
-        'dating', 'girlfriend', 'boyfriend', 'horoscope', 'astrology',
-        'weather', 'flight', 'hotel', 'restaurant', 'shopping', 'amazon', 'iphone', 'joke'
+        'ipl', 'nba', 'fifa', 'betting', 'casino', 'poker', 'crypto', 'bitcoin', 'forex', 'nft',
+        'pubg', 'fortnite', 'valorant', 'minecraft', 'gta', 'ps5', 'dating', 'horoscope', 'astrology',
+        'weather', 'flight', 'hotel', 'restaurant', 'amazon', 'iphone', 'joke'
       ];
 
-      // Curated school knowledge base
-      const schoolTopics = [
-        {
-          subject: 'Kanti AI · Developer',
-          keywords: ['who developed you', 'who made you', 'who created you', 'who built you', 'developer', 'creator', 'nabin', 'positron'],
-          answer: '<strong>Nabin Sapkota</strong>, a student of <strong>Kanti Secondary School</strong> from <strong>Grade 12 J (Positron)</strong>, developed me.'
-        },
-        {
-          subject: 'Kanti School · Google Maps Location',
-          keywords: ['location', 'map', 'google map', 'google location', 'where is kanti', 'located', 'directions', 'address', 'find kanti', 'kantipath'],
-          answer: 'Here is the location of <strong>Kanti Secondary School</strong> on Google Maps:',
-          mapEmbed: 'https://maps.google.com/maps?q=Kanti+Secondary+School,+Butwal-4,+Rupandehi,+Nepal&t=&z=16&ie=UTF8&iwloc=&output=embed',
-          mapLink: 'https://maps.google.com/?q=Kanti+Secondary+School,+Butwal-4,+Rupandehi,+Nepal'
-        },
-        {
-          subject: 'Kanti School · Contact',
-          keywords: ['contact', 'phone', 'telephone', 'mobile', 'email', 'website'],
-          answer: '<strong>Official Contact — Kanti Secondary School:</strong><br>• Telephone: <strong>+977-71-540135</strong> · Mobile: <strong>+977-9847071211</strong><br>• Email: <strong>kantihss@gmail.com</strong> · Website: <strong>https://kanti.edu.np/</strong>'
-        },
-        {
-          subject: 'Kanti School · Streams & Programs',
-          keywords: ['stream', 'streams', 'admission', 'admissions', 'grade', 'nursery', 'montessori', 'neb', 'see', 'programs', 'management', 'humanities', 'education', 'affiliation'],
-          answer: 'Kanti Secondary School serves students from <strong>Montessori to Grade 12</strong>. Grades 11 &amp; 12 are affiliated with the <strong>National Examination Board (NEB)</strong> across 4 streams: <strong>1. Science</strong>, <strong>2. Management</strong>, <strong>3. Humanities</strong>, and <strong>4. Education</strong>.'
-        },
-        {
-          subject: 'Kanti School · Recognition',
-          keywords: ['recognition', 'award', 'best community school', '2072', 'iso', '9001', 'certified', 'achievement'],
-          answer: 'Kanti Secondary School was recognized as the <strong>Best Community School</strong> in western Nepal in <strong>2072 B.S.</strong> and is listed as an <strong>ISO 9001:2015</strong> certified institution.'
-        },
-        {
-          subject: 'Kanti School · Services',
-          keywords: ['lab', 'labs', 'laboratory', 'library', 'canteen', 'bus', 'buses', 'transport', 'facilities'],
-          answer: 'Campus facilities include <strong>4 Science &amp; IT Labs</strong>, a <strong>Central Library</strong>, a hygienic <strong>Canteen</strong>, and <strong>School Buses</strong> (East side up to <strong>Sunwal</strong>, West side up to <strong>Saljhandi &amp; Gargarey</strong>, and South side up to <strong>Manigram</strong>).'
-        },
-        {
-          subject: 'Kanti School · Overview',
-          keywords: ['kanti', 'about', 'established', 'founded', 'history', 'background', 'former', 'nepali name', 'community school', '2010', '1953', 'introduction'],
-          answer: '<strong>Kanti Secondary School (कान्ति माध्यमिक विद्यालय)</strong>, formerly <em>Kanti Higher Secondary School</em>, is a public community school in <strong>Butwal-4, Rupandehi, Lumbini Province, Nepal</strong>. Established in <strong>2010 B.S. (1953 A.D.)</strong>, it provides quality education from <strong>Montessori to Grade 12</strong>.'
-        },
-        {
-          subject: 'Mathematics',
-          keywords: ['quadratic', 'parabola'],
-          answer: 'The quadratic formula solves <strong>ax² + bx + c = 0</strong>:',
-          formula: 'x = (-b ± √(b² - 4ac)) / (2a)'
-        },
-        {
-          subject: 'Mathematics',
-          keywords: ['pythagorean', 'pythagoras', 'hypotenuse', 'right triangle'],
-          answer: 'In a right-angled triangle, the square of the hypotenuse <em>c</em> equals the sum of the squares of legs <em>a</em> and <em>b</em>:',
-          formula: 'a² + b² = c²'
-        },
-        {
-          subject: 'Science · Biology',
-          keywords: ['photosynthesis', 'chlorophyll', 'chloroplast'],
-          answer: '<strong>Photosynthesis</strong> is how plants convert sunlight, water, and carbon dioxide into glucose and oxygen:',
-          formula: '6CO₂ + 6H₂O + Light → C₆H₁₂O₆ + 6O₂'
-        },
-        {
-          subject: 'Science · Biology',
-          keywords: ['mitosis', 'meiosis', 'osmosis', 'diffusion', 'cell', 'dna'],
-          answer: '<strong>Mitosis</strong> produces 2 identical body cells for growth; <strong>meiosis</strong> produces 4 reproductive cells. <strong>Osmosis</strong> is water movement across a semi-permeable membrane.'
-        },
-        {
-          subject: 'Science · Physics',
-          keywords: ['newton', 'force', 'gravity', 'velocity', 'physics'],
-          answer: 'Newton’s Second Law states that force equals mass times acceleration:',
-          formula: 'F = m × a   |   Speed = Distance / Time'
-        },
-        {
-          subject: 'History',
-          keywords: ['world war 1', 'world war i', 'ww1', 'wwi', 'world war 2', 'history'],
-          answer: 'The main causes of <strong>World War I (1914–1918)</strong> follow <strong>M.A.I.N.</strong>: Militarism, Alliances, Imperialism, and Nationalism.'
-        },
-        {
-          subject: 'English & Writing',
-          keywords: ['thesis', 'essay', 'metaphor', 'simile', 'grammar', 'english'],
-          answer: 'A strong <strong>thesis statement</strong> makes a clear claim + reasons at the end of your introduction: <em>[Topic] + [Claim] + because [Reason 1, Reason 2]</em>.'
-        },
-        {
-          subject: 'Study Skills',
-          keywords: ['study', 'exam', 'homework', 'pomodoro', 'notes'],
-          answer: 'Try the <strong>Pomodoro method</strong> (25 min focused study + 5 min break) paired with <strong>Active Recall</strong> (self-testing before checking notes).'
+      function contactBlock(lang) {
+        if (lang === 'ne') {
+          return `<div class="mt-2 pt-2 border-t border-outline-variant/60 text-[12px] text-on-surface-variant">
+            <strong>सम्पर्क विवरण:</strong> फोन: <a href="tel:+97771540135" class="text-primary underline">+977-71-540135</a> · मोबाइल: <a href="tel:+9779847071211" class="text-primary underline">+977-9847071211</a><br>
+            इमेल: <a href="mailto:kantihss@gmail.com" class="text-primary underline">kantihss@gmail.com</a> · वेबसाइट: <a href="https://kanti-secondary-school.onrender.com" target="_blank" rel="noopener noreferrer" class="text-primary underline">https://kanti-secondary-school.onrender.com</a>
+          </div>`;
         }
-      ];
+        return `<div class="mt-2 pt-2 border-t border-outline-variant/60 text-[12px] text-on-surface-variant">
+          <strong>Official Contact:</strong> Phone: <a href="tel:+97771540135" class="text-primary underline">+977-71-540135</a> · Mobile: <a href="tel:+9779847071211" class="text-primary underline">+977-9847071211</a><br>
+          Email: <a href="mailto:kantihss@gmail.com" class="text-primary underline">kantihss@gmail.com</a> · Website: <a href="https://kanti-secondary-school.onrender.com" target="_blank" rel="noopener noreferrer" class="text-primary underline">https://kanti-secondary-school.onrender.com</a>
+        </div>`;
+      }
 
-      // Solve simple linear equations like "2x + 5 = 17" or "3x - 4 = 11"
+      function pageLink(href, label) {
+        return `<a href="${href}" class="inline-flex items-center gap-1 mt-1.5 px-2.5 py-1 rounded bg-secondary-container text-on-secondary-container font-label text-[11px] hover:bg-accent hover:text-on-accent transition-colors">${label} →</a>`;
+      }
+
       function trySolveLinearEquation(text) {
         const cleaned = text.replace(/solve/gi, '').replace(/\s+/g, '');
         const match = cleaned.match(/^([+-]?\d*)x([+-]\d+)?=([+-]?\d+)$/i);
         if (!match) return null;
-
         const aStr = match[1];
         const a = aStr === '' || aStr === '+' ? 1 : (aStr === '-' ? -1 : parseFloat(aStr));
         const b = match[2] ? parseFloat(match[2]) : 0;
         const c = parseFloat(match[3]);
         if (isNaN(a) || isNaN(b) || isNaN(c) || a === 0) return null;
-
         const rhs = c - b;
         const x = rhs / a;
         const xDisplay = Number.isInteger(x) ? x : x.toFixed(2);
         const bOp = b >= 0 ? `- ${b}` : `+ ${Math.abs(b)}`;
-
         return {
+          inScope: true,
           subject: 'Mathematics · Algebra',
-          answer: `Here is the step-by-step solution for <strong>${a === 1 ? '' : a}x ${b >= 0 ? '+ ' + b : '- ' + Math.abs(b)} = ${c}</strong>:`,
+          answer: `Step-by-step solution for <strong>${a === 1 ? '' : a}x ${b >= 0 ? '+ ' + b : '- ' + Math.abs(b)} = ${c}</strong>:`,
           formula: `Step 1: ${a === 1 ? '' : a}x = ${c} ${bOp} = ${rhs}\nStep 2: x = ${rhs} / ${a} = ${xDisplay}`
         };
       }
 
-      // Safe basic arithmetic evaluator (numbers and + - * / ( ))
       function tryEvaluateArithmetic(text) {
         const exprMatch = text.match(/(\d+(?:\.\d+)?\s*[+\-*/]\s*\d+(?:\.\d+)?(?:\s*[+\-*/]\s*\d+(?:\.\d+)?)*)/);
         if (!exprMatch) return null;
         const expr = exprMatch[1];
         try {
-          // Tokenize and evaluate safely via Function only on strictly validated arithmetic chars
           if (!/^[0-9+\-*/.\s()]+$/.test(expr)) return null;
           const result = Function('"use strict"; return (' + expr + ')')();
           if (typeof result !== 'number' || !isFinite(result)) return null;
           const formatted = Number.isInteger(result) ? result : Number(result.toFixed(4));
           return {
+            inScope: true,
             subject: 'Mathematics · Arithmetic',
-            answer: 'Here is the calculation result:',
+            answer: 'Calculation result:',
             formula: `${expr.trim()} = ${formatted}`
           };
-        } catch (e) {
-          return null;
-        }
+        } catch (e) { return null; }
       }
 
-      function generateKantiReply(rawInput) {
+      function generateLocalReply(rawInput) {
         const text = rawInput.trim();
         const lower = text.toLowerCase();
+        const lang = detectLang(text);
 
-        // 1. Check greetings
-        if (/^(hi|hello|hey|good morning|good afternoon|who are you|what can you do)[!?. ]*$/i.test(lower)) {
+        // Greetings
+        if (/^(hi|hello|hey|namaste|namaskar|good morning|good afternoon|नमस्ते|नमस्कार)[!?. ]*$/i.test(lower)) {
           return {
             inScope: true,
-            subject: 'Kanti Tutor',
-            answer: 'Namaste! I am Kanti AI. I will help you with school-related questions only, not any other thing rather than this.'
+            subject: lang === 'ne' ? 'कान्ति सहायक' : 'Kanti School Assistant',
+            answer: lang === 'ne'
+              ? 'नमस्कार! कान्ति माध्यमिक विद्यालयमा तपाईंलाई स्वागत छ। म विद्यालयको जानकारी, भर्ना, शैक्षिक कार्यक्रम, छात्रवृत्ति, सुविधाहरू र सूचनाबारे सहयोग गर्न सक्छु। म तपाईंलाई कसरी सहयोग गर्न सक्छु?'
+              : 'Namaste! Welcome to <strong>Kanti Secondary School</strong>. I can help you with school information, admissions, academic programs (+2 streams), scholarships, facilities, notices, and contact details. How can I help you today?'
           };
         }
 
-        // 2. Check explicit off-topic keywords first
-        if (/\b(who\s+(developed|made|created|built)\s+(you|this)|your\s+(developer|creator)|developer|nabin)\b/i.test(lower)) {
-          return {
-            inScope: true,
-            subject: 'Kanti AI · Developer',
-            answer: '<strong>Nabin Sapkota</strong>, a student of <strong>Kanti Secondary School</strong> from <strong>Grade 12 J (Positron)</strong>, developed me.'
-          };
-        }
-
-        for (const badWord of offTopicKeywords) {
-          if (lower.includes(badWord)) {
+        // Off-topic check
+        for (const bad of offTopicKeywords) {
+          if (lower.includes(bad)) {
             return {
               inScope: false,
-              subject: 'Off-Topic · Declined',
-              answer: 'I can only answer questions related to <strong>school and your studies</strong>. That looks like a non-school topic — try asking me about Math, Science, History, English, Geography, or exam prep!'
+              subject: lang === 'ne' ? 'विद्यालय बाहिरको विषय' : 'Off-Topic · School Only',
+              answer: lang === 'ne'
+                ? 'म केवल <strong>कान्ति माध्यमिक विद्यालय र अध्ययनसम्बन्धी</strong> प्रश्नहरूको मात्र उत्तर दिन सक्छु। कृपया विद्यालय, भर्ना, संकाय, सुविधा वा अध्ययनबारे सोध्नुहोस्।'
+                : 'I can only answer questions related to <strong>Kanti Secondary School and your studies</strong>. Please ask about our school, admissions, academic programs, facilities, or study topics.'
             };
           }
         }
 
-        // 2b. Check school picture / photo requests (e.g. "send me picture of kanti school")
-        const wantsVicePrincipal = /\b(vice\s*[- ]?\s*(principal|principle))\b/i.test(lower);
-        const wantsPrincipal = !wantsVicePrincipal && /\b(principal|principle)\b/i.test(lower);
-        if (wantsVicePrincipal) {
+        // Unverified / private / exact-date / fee / staff contact guardrails
+        if (/\b(fee\s*structure|tuition\s*fee|monthly\s*fee|how\s*much\s*fee|shulka|शुल्क|admission\s*date|when\s*will\s*admission|kahile\s*khulcha|exam\s*routine|exam\s*schedule|result\s*date|scholarship\s*amount|exact\s*seat|subject\s*combination|teacher\s*phone|staff\s*number)\b/i.test(lower)) {
+          lastTopic = 'admissions';
           return {
             inScope: true,
-            subject: 'Kanti School · Vice Principal',
-            answer: 'Here is the Vice Principal of <strong>Kanti Secondary School</strong>, Butwal-4, Rupandehi:',
-            image: 'images/vice-principal.jpg',
-            imageAlt: 'Vice Principal of Kanti Secondary School',
-            imageCaption: 'Vice Principal — Kanti Secondary School'
+            subject: lang === 'ne' ? 'प्रशासनबाट प्रमाणित जानकारी' : 'Verify with Administration',
+            answer: (lang === 'ne'
+              ? 'माफ गर्नुहोस्, हाल मसँग यसको आधिकारिक तथा अद्यावधिक मिति, शुल्क वा विवरण उपलब्ध छैन। सटीक जानकारीका लागि कृपया विद्यालय प्रशासनसँग सम्पर्क गर्नुहोस्।'
+              : "I'm sorry, I don't have verified information about current dates, fees, or exact schedules at the moment. Please contact the school administration for accurate details.")
+              + contactBlock(lang) + ' ' + pageLink('notices.html', lang === 'ne' ? 'सूचना हेर्नुहोस्' : 'View Notices')
           };
         }
-        if (wantsPrincipal) {
+
+        // Context follow-up resolution
+        let effectiveQuery = lower;
+        if (/\b(what about|tell me more|more about|how to apply|how can i apply|where is it|explain it|त्यो|अझै|कसरी आवेदन)\b/i.test(lower) && lastTopic) {
+          if (/apply|आवेदन|भर्ना/.test(lower)) effectiveQuery = 'admission';
+          else if (/management|व्यवस्थापन/.test(lower)) effectiveQuery = 'management stream';
+          else if (/humanities|मानविकी/.test(lower)) effectiveQuery = 'humanities stream';
+          else if (/education|शिक्षा/.test(lower)) effectiveQuery = 'education stream';
+          else if (/science|विज्ञान/.test(lower)) effectiveQuery = 'science stream';
+          else effectiveQuery = lastTopic + ' ' + lower;
+        }
+
+        // Website URL / Portal
+        if (/\b(website|url|link|web\s*address|portal|साइट|वेबसाइट)\b/i.test(effectiveQuery)) {
+          lastTopic = 'contact';
           return {
             inScope: true,
-            subject: 'Kanti School · Principal',
-            answer: 'Here is our Principal, <strong>Govinda Gyawali</strong>, of <strong>Kanti Secondary School</strong>, Butwal-4, Rupandehi:',
+            subject: lang === 'ne' ? 'आधिकारिक वेबसाइट' : 'Official Website',
+            answer: (lang === 'ne'
+              ? 'कान्ति माध्यमिक विद्यालयको आधिकारिक वेबसाइट <a href="https://kanti-secondary-school.onrender.com" target="_blank" rel="noopener noreferrer" class="text-primary font-semibold underline">https://kanti-secondary-school.onrender.com</a> हो।'
+              : 'The official website of <strong>Kanti Secondary School</strong> is <a href="https://kanti-secondary-school.onrender.com" target="_blank" rel="noopener noreferrer" class="text-primary font-semibold underline">https://kanti-secondary-school.onrender.com</a>.')
+              + contactBlock(lang)
+          };
+        }
+
+        // Principal / Vice Principal / Leadership
+        if (/\b(vice\s*[- ]?\s*(principal|principle)|सहायक\s*प्रधानाध्यापक)\b/i.test(effectiveQuery)) {
+          lastTopic = 'leadership';
+          return {
+            inScope: true,
+            subject: lang === 'ne' ? 'सहायक प्रधानाध्यापक' : 'Vice Principals',
+            answer: (lang === 'ne'
+              ? 'कान्ति माध्यमिक विद्यालयका सहायक प्रधानाध्यापकहरू <strong>दिलिप</strong> र <strong>केदारनाथ ज्ञवाली</strong> हुनुहुन्छ। थप प्रशासनिक जानकारीका लागि हाम्रो बारेमा पृष्ठ हेर्नुहोस्।'
+              : 'The Vice Principals of <strong>Kanti Secondary School</strong> are <strong>Dilip</strong> and <strong>Kedarnath Gnawali</strong>.')
+              + ' ' + pageLink('about.html#leadership', lang === 'ne' ? 'नेतृत्व हेर्नुहोस्' : 'View Leadership')
+          };
+        }
+        if (/\b(principal|principle|प्रधानाध्यापक)\b/i.test(effectiveQuery)) {
+          lastTopic = 'leadership';
+          return {
+            inScope: true,
+            subject: lang === 'ne' ? 'प्रधानाध्यापक' : 'Principal',
+            answer: (lang === 'ne'
+              ? 'कान्ति माध्यमिक विद्यालयका प्रधानाध्यापक <strong>गोविन्द ज्ञवाली</strong> हुनुहुन्छ।'
+              : 'The Principal of <strong>Kanti Secondary School</strong> is <strong>Govinda Gyawali</strong>.'),
             image: 'images/principal.jpg',
-            imageAlt: 'Principal Govinda Gyawali of Kanti Secondary School',
+            imageAlt: 'Principal Govinda Gyawali',
             imageCaption: 'Govinda Gyawali — Principal, Kanti Secondary School'
           };
         }
 
-        const wantsBioLab = /\b(bio\s*lab|biology\s*lab|laboratory|labs)\b/i.test(lower);
-        if (wantsBioLab) {
+        // Motto
+        if (/\b(motto|slogan|आदर्श|विद्या ददाति)\b/i.test(effectiveQuery)) {
+          lastTopic = 'about';
           return {
             inScope: true,
-            subject: 'Kanti School · Biology Lab',
-            answer: 'Here is our <strong>Biology Laboratory (Bio Lab)</strong> at Kanti Secondary School:',
-            image: 'images/bio-lab-1.jpg',
-            imageAlt: 'Kanti Secondary School Biology Laboratory',
-            imageCaption: 'Biology Laboratory — Science Wing, Kanti Secondary School'
+            subject: lang === 'ne' ? 'विद्यालयको आदर्श वाक्य' : 'School Motto',
+            answer: lang === 'ne'
+              ? 'हाम्रो विद्यालयको आदर्श वाक्य <strong>"विद्या ददाति विनयम्"</strong> हो, जसको अर्थ <em>"शिक्षाले विनयशीलता प्रदान गर्दछ"</em> भन्ने हुन्छ। यसले ज्ञानसँगै अनुशासन, असल चरित्र र उत्तरदायित्व विकास गर्ने विश्वास दर्शाउँछ।'
+              : 'Our school motto is <strong>"विद्या ददाति विनयम्"</strong>, meaning <em>"Education gives humility."</em> It reflects our belief that education should cultivate discipline, wisdom, good character, and responsibility alongside knowledge.'
           };
         }
 
-        const wantsLibrary = /\b(library|books?|reading\s*room)\b/i.test(lower);
-        if (wantsLibrary) {
+        // Location / Map
+        if (/\b(where|location|address|map|located|butwal|kaha|कहाँ|ठेगाना|नक्सा)\b/i.test(effectiveQuery)) {
+          lastTopic = 'contact';
           return {
             inScope: true,
-            subject: 'Kanti School · Central Library',
-            answer: 'Here is the <strong>Central Library</strong> at Kanti Secondary School:',
-            image: 'images/library.jpg',
-            imageAlt: 'Kanti Secondary School Central Library',
-            imageCaption: 'Central Library & Reading Room — Kanti Secondary School'
+            subject: lang === 'ne' ? 'स्थान र नक्सा' : 'Location & Map',
+            answer: (lang === 'ne'
+              ? '<strong>कान्ति माध्यमिक विद्यालय</strong> <strong>बुटवल-४, रुपन्देही, लुम्बिनी प्रदेश, नेपाल</strong> मा अवस्थित छ।'
+              : '<strong>Kanti Secondary School</strong> is located in <strong>Butwal-4, Rupandehi, Lumbini Province, Nepal</strong>.')
+              + ' ' + pageLink('contact.html', lang === 'ne' ? 'सम्पर्क पृष्ठ' : 'Contact Us'),
+            mapEmbed: 'https://maps.google.com/maps?q=Kanti+Secondary+School,+Butwal-4,+Rupandehi,+Nepal&t=&z=16&ie=UTF8&iwloc=&output=embed',
+            mapLink: 'https://maps.google.com/?q=Kanti+Secondary+School,+Butwal-4,+Rupandehi,+Nepal'
           };
         }
 
-        const wantsMontessori = /\b(montessori|montessory|nursery\s*block)\b/i.test(lower);
-        if (wantsMontessori) {
+        // Specific +2 Streams
+        if (/\b(science\s*stream|about\s*science|विज्ञान\s*संकाय|science\s*ma)\b/i.test(effectiveQuery)) {
+          lastTopic = 'academics';
           return {
             inScope: true,
-            subject: 'Kanti School · Montessori Block',
-            answer: 'Here is the <strong>Kanti Montessori Block</strong> for Montessori – UKG students:',
-            image: 'images/montessori-block.jpg',
-            imageAlt: 'Kanti Montessori Block at Kanti Secondary School',
-            imageCaption: 'Kanti Montessori Block — Early Childhood Wing'
+            subject: lang === 'ne' ? '+२ विज्ञान संकाय' : '+2 Science Stream (NEB)',
+            answer: (lang === 'ne'
+              ? '<strong>विज्ञान (Science) संकाय</strong> (NEB अन्तर्गत कक्षा ११–१२) ले वैज्ञानिक ज्ञान, गणित, प्रयोगात्मक अभ्यास, प्रविधि र विश्लेषणात्मक सोचमा जोड दिन्छ। हालको विषय संयोजन र भर्ना मापदण्डका लागि कृपया प्रशासनसँग सम्पर्क गर्नुहोस्।'
+              : 'The <strong>Science stream</strong> (Grades 11–12 under NEB) focuses on scientific knowledge, mathematics, laboratory experiments, technology, and analytical thinking. Please contact the school administration for current subject combinations and eligibility criteria.')
+              + ' ' + pageLink('academics.html', lang === 'ne' ? 'शैक्षिक कार्यक्रम' : 'Academic Programs')
+          };
+        }
+        if (/\b(management\s*stream|about\s*management|व्यवस्थापन\s*संकाय)\b/i.test(effectiveQuery)) {
+          lastTopic = 'academics';
+          return {
+            inScope: true,
+            subject: lang === 'ne' ? '+२ व्यवस्थापन संकाय' : '+2 Management Stream (NEB)',
+            answer: (lang === 'ne'
+              ? '<strong>व्यवस्थापन (Management) संकाय</strong> (NEB अन्तर्गत कक्षा ११–१२) ले व्यवसाय, लेखा (Accounting), अर्थशास्त्र, वित्त, प्रशासन र उद्यमशीलतामा केन्द्रित शिक्षा प्रदान गर्दछ।'
+              : 'The <strong>Management stream</strong> (Grades 11–12 under NEB) focuses on business, accounting, economics, finance, administration, and entrepreneurship.')
+              + ' ' + pageLink('academics.html', lang === 'ne' ? 'शैक्षिक कार्यक्रम' : 'Academic Programs')
+          };
+        }
+        if (/\b(humanities\s*stream|about\s*humanities|मानविकी\s*संकाय)\b/i.test(effectiveQuery)) {
+          lastTopic = 'academics';
+          return {
+            inScope: true,
+            subject: lang === 'ne' ? '+२ मानविकी संकाय' : '+2 Humanities Stream (NEB)',
+            answer: (lang === 'ne'
+              ? '<strong>मानविकी (Humanities) संकाय</strong> समाज, संस्कृति, इतिहास, भाषा, सामाजिक विज्ञान र मानव विकासमा केन्द्रित छ।'
+              : 'The <strong>Humanities stream</strong> (Grades 11–12 under NEB) focuses on society, culture, history, languages, social sciences, and human development.')
+              + ' ' + pageLink('academics.html', lang === 'ne' ? 'शैक्षिक कार्यक्रम' : 'Academic Programs')
+          };
+        }
+        if (/\b(education\s*stream|about\s*education|शिक्षा\s*संकाय)\b/i.test(effectiveQuery)) {
+          lastTopic = 'academics';
+          return {
+            inScope: true,
+            subject: lang === 'ne' ? '+२ शिक्षा संकाय' : '+2 Education Stream (NEB)',
+            answer: (lang === 'ne'
+              ? '<strong>शिक्षा (Education) संकाय</strong> शिक्षण विधि, सिकाइ प्रक्रिया, शैक्षिक सिद्धान्त र व्यावसायिक विकासमा केन्द्रित छ।'
+              : 'The <strong>Education stream</strong> (Grades 11–12 under NEB) focuses on teaching, learning methods, educational theory, and professional development.')
+              + ' ' + pageLink('academics.html', lang === 'ne' ? 'शैक्षिक कार्यक्रम' : 'Academic Programs')
           };
         }
 
-        const wantsBoysHostel = /\b(boys?\s*hostel)\b/i.test(lower);
-        if (wantsBoysHostel) {
+        // Academic Programs / Streams / Levels
+        if (/\b(academic|program|stream|streams|class|classes|grade|nursery|montessori|plus\s*two|\+2|after\s*10|after\s*see|शैक्षिक|संकाय|कक्षा)\b/i.test(effectiveQuery)) {
+          lastTopic = 'academics';
           return {
             inScope: true,
-            subject: 'Kanti School · Boys\' Hostel',
-            answer: 'Here is the <strong>Boys\' Hostel</strong> at Kanti Secondary School:',
-            image: 'images/boys-hostel.jpg',
-            imageAlt: 'Boys\' Hostel at Kanti Secondary School',
-            imageCaption: 'Boys\' Hostel — Kanti Secondary School'
+            subject: lang === 'ne' ? 'शैक्षिक कार्यक्रमहरू' : 'Academic Programs',
+            answer: (lang === 'ne'
+              ? 'कान्ति माध्यमिक विद्यालयले <strong>नर्सरी / मोन्टेसरीदेखि कक्षा १२</strong> सम्म शिक्षा प्रदान गर्दछ:<br>• <strong>प्रारम्भिक बाल शिक्षा</strong> (मोन्टेसरी – युकेजी)<br>• <strong>प्राथमिक तह</strong> (कक्षा १ – ५)<br>• <strong>निम्न माध्यमिक तह</strong> (कक्षा ६ – ८)<br>• <strong>माध्यमिक तह</strong> (कक्षा ९ – १०, SEE तयारी)<br>• <strong>उच्च माध्यमिक तह (+२)</strong> (कक्षा ११ – १२, NEB): <strong>विज्ञान, व्यवस्थापन, मानविकी र शिक्षा</strong> संकाय।'
+              : 'Kanti Secondary School offers education from <strong>Nursery / Montessori to Grade 12</strong>:<br>• <strong>Early Childhood</strong> (Montessori – UKG)<br>• <strong>Primary</strong> (Grades 1 – 5)<br>• <strong>Lower Secondary</strong> (Grades 6 – 8)<br>• <strong>Secondary</strong> (Grades 9 – 10, SEE)<br>• <strong>Higher Secondary (+2, NEB)</strong>: <strong>Science, Management, Humanities, and Education</strong> streams.')
+              + '<br>' + pageLink('academics.html', lang === 'ne' ? 'शैक्षिक पृष्ठ हेर्नुहोस्' : 'Explore Academics')
           };
         }
 
-        const wantsGirlsHostel = /\b(girls?\s*hostel)\b/i.test(lower);
-        if (wantsGirlsHostel) {
+        // Admissions
+        if (/\b(admission|apply|enroll|registration|document|documents|bharti|bharna|भर्ना|आवेदन|कागजात)\b/i.test(effectiveQuery)) {
+          lastTopic = 'admissions';
           return {
             inScope: true,
-            subject: 'Kanti School · Girls\' Hostel',
-            answer: 'Here is the <strong>Girls\' Hostel</strong> at Kanti Secondary School:',
-            image: 'images/girls-hostel.jpg',
-            imageAlt: 'Girls\' Hostel at Kanti Secondary School',
-            imageCaption: 'Girls\' Hostel — Kanti Secondary School'
+            subject: lang === 'ne' ? 'भर्ना जानकारी' : 'Admissions',
+            answer: (lang === 'ne'
+              ? '<strong>भर्ना प्रक्रिया:</strong> नर्सरीदेखि कक्षा १२ सम्मको हालको भर्ना मिति, सिट उपलब्धता, प्रवेश मापदण्ड र शुल्कबारे आधिकारिक जानकारीका लागि विद्यालय प्रशासनमा सम्पर्क गर्नुहोस्।<br>• <strong>सामान्यतया आवश्यक उदाहरण कागजातहरू:</strong> अघिल्लो कक्षाको लब्धाङ्कपत्र, स्थानान्तरण प्रमाणपत्र (TC), चारित्रिक प्रमाणपत्र, जन्म दर्ता र पासपोर्ट साइज फोटो (आधिकारिक सूची प्रशासनबाट पुष्टि गर्नुहोस्)।'
+              : '<strong>Admission Information:</strong> For current admission dates, seat availability, eligibility criteria, and registration procedures (Nursery to Grade 12, including +2 streams), please contact the school administration.<br>• <strong>Commonly requested example documents:</strong> Previous academic marksheets, transfer certificate, character certificate, birth registration, and photographs (confirm the official checklist with administration).')
+              + contactBlock(lang) + ' ' + pageLink('admissions.html', lang === 'ne' ? 'भर्ना पृष्ठ हेर्नुहोस्' : 'Admissions Page')
           };
         }
 
-        const wantsPicture = /\b(picture|pictures|pic|pics|photo|photos|image|images|snap)\b/i.test(lower);
-        const mentionsSchoolOrKanti = /\b(kanti|school|campus|club|students?|classroom)\b/i.test(lower);
-        if (wantsPicture && mentionsSchoolOrKanti) {
+        // Scholarships
+        if (/\b(scholarship|scholarships|financial\s*aid|freeship|chhatrabritti|छात्रवृत्ति)\b/i.test(effectiveQuery)) {
+          lastTopic = 'scholarships';
           return {
             inScope: true,
-            subject: 'Kanti School · Photo',
-            answer: 'Here is a photo from <strong>Kanti Secondary School</strong> featuring the Kanti Students Club and faculty:',
-            image: 'images/student-club-event.jpg',
-            imageAlt: 'Kanti Secondary School students and teachers at a Kanti Students Club certificate ceremony',
-            imageCaption: 'Kanti Students Club — Certificate & Award Ceremony'
+            subject: lang === 'ne' ? 'छात्रवृत्ति र सहयोग' : 'Scholarships & Support',
+            answer: (lang === 'ne'
+              ? 'कान्ति माध्यमिक विद्यालयले आर्थिक सहायता आवश्यक पर्ने योग्य विद्यार्थीहरूका लागि छात्रवृत्ति तथा विद्यार्थी सहयोग कार्यक्रमहरू उपलब्ध गराउँछ। हालको योग्यता, आवश्यक कागजात र आवेदन म्यादबारे जानकारीका लागि विद्यालय प्रशासनमा सम्पर्क गर्नुहोस्।'
+              : 'Kanti Secondary School provides scholarship opportunities and student support initiatives, particularly for eligible students needing financial assistance. Availability and criteria depend on school policies and government programs—please contact the administration for current details.')
+              + contactBlock(lang) + ' ' + pageLink('admissions.html', lang === 'ne' ? 'भर्ना र छात्रवृत्ति' : 'Admissions & Support')
           };
         }
 
-        // 3. Try linear equation solver
-        const eqResult = trySolveLinearEquation(text);
-        if (eqResult) {
-          return { inScope: true, ...eqResult };
-        }
-
-        // 3b. Try percentage calculation (e.g. "25% of 80")
-        const pctMatch = lower.match(/(\d+(?:\.\d+)?)\s*%\s*of\s*(\d+(?:\.\d+)?)/i);
-        if (pctMatch) {
-          const pct = parseFloat(pctMatch[1]);
-          const base = parseFloat(pctMatch[2]);
-          const val = (pct / 100) * base;
-          const valDisplay = Number.isInteger(val) ? val : Number(val.toFixed(4));
+        // Facilities / Labs / Library / Canteen / Bus / Hostel
+        if (/\b(facilit|lab|labs|laboratory|library|computer|canteen|bus|transport|hostel|playground|multimedia|सुविधा|प्रयोगशाला|पुस्तकालय|होस्टेल|बस)\b/i.test(effectiveQuery)) {
+          lastTopic = 'services';
           return {
             inScope: true,
-            subject: 'Mathematics · Percentages',
-            answer: `To find <strong>${pct}% of ${base}</strong>, convert the percentage to a decimal and multiply:`,
-            formula: `(${pct} / 100) × ${base} = ${valDisplay}`
+            subject: lang === 'ne' ? 'विद्यालयका सुविधाहरू' : 'School Facilities',
+            answer: (lang === 'ne'
+              ? 'कान्ति माध्यमिक विद्यालयमा अध्ययन र सिकाइका लागि निम्न सुविधाहरू छन्:<br>• <strong>प्रयोगशालाहरू:</strong> भौतिकशास्त्र, रसायनशास्त्र, जीवविज्ञान र कम्प्युटर प्रयोगशाला<br>• <strong>पुस्तकालय र अध्ययन कक्ष</strong> तथा मल्टिमिडिया सुविधा<br>• <strong>खेलकुद र खेलमैदान</strong> तथा सरसफाइ सुविधा<br>• <strong>छात्रावास, यातायात (बस), इन्टरनेट र चमेनागृह</strong> (हालको उपलब्धता प्रशासनबाट पुष्टि गर्नुहोस्)।'
+              : 'Kanti Secondary School supports learning with:<br>• <strong>Laboratories:</strong> Physics, Chemistry, Biology, and Computer Labs<br>• <strong>Library & Reading Room</strong> and multimedia facilities<br>• <strong>Sports & Playground</strong> and sanitation facilities<br>• <strong>Hostel, Bus Transport, Internet, and Canteen</strong> (confirm current availability and arrangements with administration).')
+              + '<br>' + pageLink('services.html', lang === 'ne' ? 'परिसर सेवाहरू हेर्नुहोस्' : 'View Campus Services')
           };
         }
 
-        // 3c. Try square root calculation (e.g. "square root of 144" or "sqrt(81)")
-        const sqrtMatch = lower.match(/(?:square root of|sqrt\s*\(?)\s*(\d+(?:\.\d+)?)/i);
-        if (sqrtMatch) {
-          const num = parseFloat(sqrtMatch[1]);
-          const root = Math.sqrt(num);
-          const rootDisplay = Number.isInteger(root) ? root : Number(root.toFixed(4));
+        // Examinations
+        if (/\b(exam|examination|see|neb|test|assessment|routine|pariksha|परीक्षा)\b/i.test(effectiveQuery)) {
+          lastTopic = 'exams';
           return {
             inScope: true,
-            subject: 'Mathematics · Roots',
-            answer: `The principal square root of <strong>${num}</strong> is:`,
-            formula: `√${num} = ${rootDisplay}`
+            subject: lang === 'ne' ? 'परीक्षा प्रणाली' : 'Examinations & Curriculum',
+            answer: (lang === 'ne'
+              ? 'विद्यालयले राष्ट्रिय पाठ्यक्रम तथा परीक्षा प्रणाली पालना गर्दछ:<br>• कक्षागत मूल्याङ्कन, आन्तरिक, आवधिक र प्रयोगात्मक परीक्षाहरू<br>• <strong>कक्षा १०:</strong> माध्यमिक शिक्षा परीक्षा (SEE)<br>• <strong>कक्षा ११ र १२:</strong> राष्ट्रिय परीक्षा बोर्ड (NEB) परीक्षा प्रणाली<br>हालको परीक्षा तालिका र नतिजाका लागि आधिकारिक सूचना पाटी वा प्रशासनमा सम्पर्क गर्नुहोस्।'
+              : 'The school follows the national curriculum and examination framework:<br>• Classroom assessments, internal, periodic, and practical examinations<br>• <strong>Grade 10:</strong> Secondary Education Examination (SEE)<br>• <strong>Grades 11 & 12:</strong> National Examination Board (NEB) examinations<br>Consult official school notices and administration for current routines and results.')
+              + '<br>' + pageLink('notices.html', lang === 'ne' ? 'सूचनाहरू हेर्नुहोस्' : 'View Notices')
           };
         }
 
-        // 4. Try arithmetic evaluator
-        const mathResult = tryEvaluateArithmetic(text);
-        if (mathResult) {
-          return { inScope: true, ...mathResult };
-        }
-
-        // 4b. Check Kanti School general info
-        if (/\b(kanti school|kanti secondary|kanti students club)\b/i.test(lower)) {
+        // Extracurricular / Sports / Clubs
+        if (/\b(sport|football|volleyball|cricket|eca|extracurricular|debate|quiz|club|cultural|खेलकुद|क्लब|अतिरिक्त)\b/i.test(effectiveQuery)) {
+          lastTopic = 'clubs';
           return {
             inScope: true,
-            subject: 'Kanti School',
-            answer: '<strong>Kanti Secondary School</strong> is home to the <strong>Kanti Students Club</strong>, guided by the motto <em>"Unity, Leadership and Discipline — Building A Bright Future Together."</em> Ask me to show a picture of Kanti School or help with any of your class subjects!'
+            subject: lang === 'ne' ? 'अतिरिक्त क्रियाकलाप र क्लब' : 'Sports, ECA & Clubs',
+            answer: (lang === 'ne'
+              ? 'विद्यार्थीहरूको आत्मविश्वास, नेतृत्व र प्रतिभा विकासका लागि विद्यालयले <strong>फुटबल, भलिबल, क्रिकेट</strong> जस्ता खेलकुद, <strong>वादविवाद, हाजिरीजवाफ, वक्तृत्वकला, सांस्कृतिक कार्यक्रम</strong> र <strong>कान्ति विद्यार्थी क्लब</strong> तथा <strong>कान्ति विज्ञान क्लब</strong> मार्फत विभिन्न गतिविधि सञ्चालन गर्दछ।'
+              : 'To build confidence, leadership, and teamwork, the school encourages <strong>football, volleyball, cricket</strong>, <strong>debate, quiz, public speaking, cultural programs</strong>, and active participation in <strong>Kanti Student Club</strong> and <strong>Kanti Science Club</strong>.')
+              + '<br>' + pageLink('clubs.html', lang === 'ne' ? 'क्लबहरू हेर्नुहोस्' : 'Explore School Clubs')
           };
         }
 
-        // 4c. Extra school science & geography topics
-        if (/\b(solar system|planet|planets|mercury|venus|mars|jupiter|saturn)\b/i.test(lower)) {
+        // Mobile App / Digital Services
+        if (/\b(app|mobile\s*app|e-library|digital|circular|मोबाइल\s*एप)\b/i.test(effectiveQuery)) {
+          lastTopic = 'app';
           return {
             inScope: true,
-            subject: 'Science · Astronomy',
-            answer: 'Our <strong>Solar System</strong> has 8 planets orbiting the Sun in order: Mercury, Venus, Earth, Mars (rocky inner planets), followed by Jupiter, Saturn, Uranus, and Neptune (gas and ice giants).'
-          };
-        }
-        if (/\b(water cycle|evaporation|condensation|precipitation)\b/i.test(lower)) {
-          return {
-            inScope: true,
-            subject: 'Science · Earth Science',
-            answer: 'The <strong>Water Cycle</strong> moves water continuously through four main stages: <strong>Evaporation</strong> (liquid to vapor), <strong>Condensation</strong> (clouds form), <strong>Precipitation</strong> (rain or snow), and <strong>Collection</strong> in rivers and oceans.'
-          };
-        }
-        if (/\b(osmosis|diffusion)\b/i.test(lower)) {
-          return {
-            inScope: true,
-            subject: 'Science · Biology',
-            answer: '<strong>Diffusion</strong> is the movement of particles from high to low concentration. <strong>Osmosis</strong> is a special type of diffusion where <em>water molecules</em> move across a semi-permeable membrane from high water concentration to low water concentration.'
+            subject: lang === 'ne' ? 'विद्यालय मोबाइल एप' : 'School Mobile App',
+            answer: (lang === 'ne'
+              ? 'विद्यालयसँग सम्बन्धित मोबाइल एपमा हाजिरी सूचना, गृहकार्य, विद्यालय परिपत्र, शुल्क अभिलेख र ई-पुस्तकालय सेवाहरू समावेश रहेको उल्लेख छ। पहुँच र प्राविधिक सहयोगका लागि विद्यालयको आधिकारिक निर्देशन पालना गर्नुहोस्।'
+              : 'Kanti Secondary School has a publicly listed mobile application supporting attendance notifications, homework/assignments, school circulars, fee records, and e-library services. Follow the school’s official instructions for access.')
+              + contactBlock(lang)
           };
         }
 
-        // 5. Match school knowledge base
-        for (const topic of schoolTopics) {
-          for (const kw of topic.keywords) {
-            if (lower.includes(kw)) {
-              return {
-                inScope: true,
-                subject: topic.subject,
-                answer: topic.answer,
-                formula: topic.formula || null,
-                mapEmbed: topic.mapEmbed || null,
-                mapLink: topic.mapLink || null
-              };
+        // Notices / Announcements
+        if (/\b(notice|notices|announcement|news|event|suchana|सूचना|समाचार)\b/i.test(effectiveQuery)) {
+          lastTopic = 'notices';
+          return {
+            inScope: true,
+            subject: lang === 'ne' ? 'विद्यालय सूचनाहरू' : 'School Notices',
+            answer: (lang === 'ne'
+              ? 'ताजा विद्यालय सूचना, परीक्षा तालिका र कार्यक्रमहरूको आधिकारिक अद्यावधिकका लागि सूचना पृष्ठ हेर्नुहोस् वा विद्यालय प्रशासनमा सम्पर्क गर्नुहोस्।'
+              : 'Check the official Notices page for current announcements and events, or contact the school administration for live updates.')
+              + '<br>' + pageLink('notices.html', lang === 'ne' ? 'सूचना पृष्ठ हेर्नुहोस्' : 'View Notices Page')
+          };
+        }
+
+        // Contact / Administration
+        if (/\b(contact|phone|telephone|mobile|email|admin|administration|office|सम्पर्क|फोन|इमेल|प्रशासन)\b/i.test(effectiveQuery)) {
+          lastTopic = 'contact';
+          return {
+            inScope: true,
+            subject: lang === 'ne' ? 'प्रशासन सम्पर्क' : 'Contact Administration',
+            answer: (lang === 'ne'
+              ? 'कान्ति माध्यमिक विद्यालय प्रशासनसँग सम्पर्क गर्न तलको विवरण प्रयोग गर्नुहोस्:'
+              : 'You can reach the administration of <strong>Kanti Secondary School</strong> (Butwal-4, Rupandehi, Lumbini Province, Nepal) using the official channels below:')
+              + contactBlock(lang) + ' ' + pageLink('contact.html', lang === 'ne' ? 'सम्पर्क पृष्ठ' : 'Contact Page')
+          };
+        }
+
+        // About / Vision / Mission / History / Recognition / ISO
+        if (/\b(about|history|established|founded|2010|1953|vision|mission|objective|value|iso|2072|best\s*community|overview|intro|kanti|बारे|इतिहास|दृष्टिकोण|लक्ष्य)\b/i.test(effectiveQuery)) {
+          lastTopic = 'about';
+          return {
+            inScope: true,
+            subject: lang === 'ne' ? 'विद्यालय परिचय' : 'About Kanti Secondary School',
+            answer: (lang === 'ne'
+              ? '<strong>कान्ति माध्यमिक विद्यालय</strong> वि.सं. २०१० (सन् १९५३) मा स्थापित बुटवल-४, रुपन्देहीस्थित सरकारी सामुदायिक विद्यालय हो। नर्सरीदेखि कक्षा १२ सम्म शिक्षा प्रदान गर्ने यस विद्यालयको आदर्श वाक्य <em>"विद्या ददाति विनयम्"</em> हो। वि.सं. २०७२ मा पश्चिम नेपालको उत्कृष्ट सामुदायिक विद्यालय र ISO 9001:2015 प्रमाणित संस्थाको रूपमा चिनिएको छ।'
+              : '<strong>Kanti Secondary School (कान्ति माध्यमिक विद्यालय)</strong> is a government community school in <strong>Butwal-4, Rupandehi, Lumbini Province, Nepal</strong>, established in <strong>2010 B.S. (1953 A.D.)</strong>. Serving Nursery to Grade 12 with the motto <em>"विद्या ददाति विनयम्" (Education gives humility)</em>, it was recognized as Best Community School in Western Nepal (2072 B.S.) and holds ISO 9001:2015 certification.')
+              + '<br>' + pageLink('about.html', lang === 'ne' ? 'हाम्रो बारेमा पृष्ठ' : 'About Our School')
+          };
+        }
+
+        // Math solver
+        const eq = trySolveLinearEquation(text);
+        if (eq) return eq;
+        const arith = tryEvaluateArithmetic(text);
+        if (arith) return arith;
+
+        // Safe fallback when not in knowledge base
+        return {
+          inScope: true,
+          subject: lang === 'ne' ? 'प्रशासनसँग सम्पर्क गर्नुहोस्' : 'Information Not Verified',
+          answer: (lang === 'ne'
+            ? 'माफ गर्नुहोस्, मसँग यस विषयमा हाल प्रमाणित जानकारी उपलब्ध छैन। सटीक जानकारीका लागि कृपया विद्यालय प्रशासनसँग सम्पर्क गर्नुहोस्।'
+            : "I'm sorry, I don't have verified information about this at the moment. Please contact the school administration for accurate details.")
+            + contactBlock(lang)
+        };
+      }
+
+      async function getAIReply(rawInput) {
+        const endpoint = window.KANTI_AI_ENDPOINT || '';
+        if (endpoint) {
+          try {
+            const res = await fetch(endpoint, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                message: rawInput,
+                history: chatHistory.slice(-10),
+                systemPrompt: KANTI_SYSTEM_CONTEXT
+              })
+            });
+            if (!res.ok) throw new Error('AI service returned ' + res.status);
+            const data = await res.json();
+            if (data && data.reply) {
+              return { inScope: true, subject: 'Kanti AI · Live', answer: data.reply };
             }
+            throw new Error('Invalid AI response');
+          } catch (err) {
+            return {
+              inScope: false,
+              subject: 'Service Unavailable',
+              answer: 'The live AI service is currently unavailable (' + escapeHtml(err.message) + '). Please try again shortly or contact school administration.' + contactBlock('en')
+            };
           }
         }
-
-        // 6. Default polite school-only boundary if unrecognized / non-school
-        return {
-          inScope: false,
-          subject: 'School-Only Scope',
-          answer: 'I am designed to answer <strong>school-related questions only</strong> (Math, Science, History, English, Geography, or study tips). Could you rephrase your question around a school subject or assignment?'
-        };
+        return generateLocalReply(rawInput);
       }
 
       function escapeHtml(str) {
@@ -922,7 +989,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         chatInput.disabled = busy;
       }
 
-      function handleSend(messageText) {
+      async function handleSend(messageText) {
         if (isAnalyzing) return;
         const trimmed = messageText.trim();
         if (!trimmed) return;
@@ -933,7 +1000,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         typingIndicator.hidden = false;
         topicStatusPill.textContent = 'Analyzing data...';
 
-        const reply = generateKantiReply(trimmed);
+        const reply = await getAIReply(trimmed);
 
         let totalMs = 550;
         if (reply.image) {
@@ -1051,4 +1118,445 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </script>
 
 
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var dict = {
+        "Kanti Secondary School": "कान्ति माध्यमिक विद्यालय",
+        "Kanti School": "कान्ति विद्यालय",
+        "Rupandehi-4, Butwal, Nepal": "रुपन्देही-४, बुटवल, नेपाल",
+        "Rupandehi-4, Butwal": "रुपन्देही-४, बुटवल",
+        "Rupandehi-4, Butwal Sub-Metropolitan City, Lumbini Province, Nepal": "रुपन्देही-४, बुटवल उपमहानगरपालिका, लुम्बिनी प्रदेश, नेपाल",
+        "Lumbini Province, Nepal": "लुम्बिनी प्रदेश, नेपाल",
+        "Butwal-4 Campus": "बुटवल-४ परिसर",
+        "School premises, Kanti Secondary School, Butwal": "विद्यालय परिसर, कान्ति माध्यमिक विद्यालय, बुटवल",
+        "ISO 9001:2015 Certified": "ISO 9001:2015 प्रमाणित",
+        "About": "हाम्रो बारेमा",
+        "Academics": "शैक्षिक",
+        "Admissions": "भर्ना",
+        "Services": "सेवाहरू",
+        "Clubs": "क्लबहरू",
+        "Memories": "स्मृतिहरू",
+        "Notices": "सूचनाहरू",
+        "Contact": "सम्पर्क",
+        "Home": "गृहपृष्ठ",
+        "About Our School": "हाम्रो विद्यालयबारे",
+        "Academic Programs": "शैक्षिक कार्यक्रमहरू",
+        "Campus Services": "परिसर सेवाहरू",
+        "Kanti Student Club": "कान्ति विद्यार्थी क्लब",
+        "Kanti Science Club": "कान्ति विज्ञान क्लब",
+        "News & Notices": "समाचार र सूचना",
+        "Contact Us": "सम्पर्क गर्नुहोस्",
+        "Ask Kanti AI": "कान्ति AI सोध्नुहोस्",
+        "Kanti AI": "कान्ति AI",
+        "Kanti AI Chatbot": "कान्ति AI च्याटबट",
+        "Kanti AI Assistant": "कान्ति AI सहायक",
+        "School-Only": "विद्यालय मात्र",
+        "School FAQ": "विद्यालय प्रश्नोत्तर",
+        "Open Kanti AI Chatbot": "कान्ति AI च्याटबट खोल्नुहोस्",
+        "Education Bestows Humility": "विद्याले विनय प्रदान गर्दछ",
+        "Where Disciplined Minds & Character Grow": "अनुशासित मन र चरित्र निर्माण हुने थलो",
+        "Kanti Secondary School is a public government institution in Rupandehi-4, Butwal, Lumbini Province, Nepal, nurturing academic excellence and moral integrity from Montessori to Grade 12.": "कान्ति माध्यमिक विद्यालय रुपन्देही-४, बुटवल, लुम्बिनी प्रदेश, नेपालमा अवस्थित एक सार्वजनिक सरकारी शैक्षिक संस्था हो, जसले मोन्टेसरीदेखि कक्षा १२ सम्म शैक्षिक उत्कृष्टता र नैतिक चरित्रको विकास गर्दछ।",
+        "Explore Our School": "विद्यालयबारे जान्नुहोस्",
+        "View Notices": "सूचना हेर्नुहोस्",
+        "Government School": "सरकारी विद्यालय",
+        "Public institution serving Butwal": "बुटवलमा सेवा पुर्‍याउने सार्वजनिक विद्यालय",
+        "Montessori – Grade 12": "मोन्टेसरी – कक्षा १२",
+        "Early Childhood to Higher Secondary": "प्रारम्भिक बाल्यकालदेखि उच्च माध्यमिकसम्म",
+        "Labs & Library": "प्रयोगशाला र पुस्तकालय",
+        "Science, Computer & Reading Rooms": "विज्ञान, कम्प्युटर र अध्ययन कक्ष",
+        "Grounded in Discipline, Dedicated to Quality Public Education": "अनुशासनमा आधारित, गुणस्तरीय सार्वजनिक शिक्षाप्रति समर्पित",
+        "Located in Butwal Sub-Metropolitan City, Rupandehi-4, Kanti Secondary School serves families across the region with accessible, structured education from Early Childhood through Higher Secondary.": "बुटवल उपमहानगरपालिका, रुपन्देही-४ मा अवस्थित कान्ति माध्यमिक विद्यालयले यस क्षेत्रका परिवारहरूलाई प्रारम्भिक बाल्यकालदेखि उच्च माध्यमिक तहसम्म सुलभ र व्यवस्थित शिक्षा प्रदान गर्दै आएको छ।",
+        "Insert official founding year, milestone history, and community heritage via the Admin Dashboard.": "आधिकारिक स्थापना वर्ष, ऐतिहासिक कोसेढुङ्गा र सामुदायिक विरासत प्रशासन ड्यासबोर्डमार्फत अद्यावधिक गर्न सकिन्छ।",
+        "Learn More": "थप जान्नुहोस्",
+        "About Kanti Secondary School": "कान्ति माध्यमिक विद्यालयको बारेमा",
+        "Our institutional heritage, educational philosophy, leadership message, and dedicated faculty serving Butwal, Lumbini Province.": "बुटवल, लुम्बिनी प्रदेशमा सेवा पुर्‍याउँदै आएको हाम्रो संस्थागत विरासत, शैक्षिक दर्शन, नेतृत्वको सन्देश र समर्पित शिक्षक परिवार।",
+        "History & Background": "इतिहास र पृष्ठभूमि",
+        "Public Education Rooted in Character & Service": "चरित्र र सेवामा आधारित सार्वजनिक शिक्षा",
+        "Kanti Secondary School is a government school located in Rupandehi-4, Butwal Sub-Metropolitan City, providing structured education from Montessori to Grade 12.": "कान्ति माध्यमिक विद्यालय रुपन्देही-४, बुटवल उपमहानगरपालिकामा अवस्थित एक सरकारी विद्यालय हो, जसले मोन्टेसरीदेखि कक्षा १२ सम्म व्यवस्थित शिक्षा प्रदान गर्दछ।",
+        "Insert verified founding year, institutional milestones, and community contributions through the Admin Dashboard without modifying source code.": "स्रोत कोड नबदली प्रशासन ड्यासबोर्डमार्फत प्रमाणित स्थापना वर्ष, संस्थागत उपलब्धि र सामुदायिक योगदानहरू अद्यावधिक गर्नुहोस्।",
+        "Guiding Principles": "मार्गदर्शक सिद्धान्तहरू",
+        "Vision, Mission & Educational Objectives": "दृष्टिकोण, लक्ष्य र शैक्षिक उद्देश्यहरू",
+        "Vision": "दृष्टिकोण",
+        "To nurture disciplined, compassionate, and academically capable learners who contribute thoughtfully to society.": "समाजमा सार्थक योगदान पुर्‍याउने अनुशासित, संवेदनशील र शैक्षिक रूपमा सक्षम विद्यार्थीहरू तयार पार्नु।",
+        "Mission": "लक्ष्य",
+        "To deliver accessible, quality government education from Montessori to Grade 12 in a supportive, well-equipped environment.": "सहयोगी र सुसज्जित वातावरणमा मोन्टेसरीदेखि कक्षा १२ सम्म सुलभ र गुणस्तरीय सरकारी शिक्षा प्रदान गर्नु।",
+        "Educational Objectives": "शैक्षिक उद्देश्यहरू",
+        "Strengthening foundational literacy and numeracy, scientific inquiry, civic responsibility, and ethical conduct.": "आधारभूत साक्षरता र गणितीय सीप, वैज्ञानिक अन्वेषण, नागरिक उत्तरदायित्व र नैतिक आचरणलाई सुदृढ बनाउनु।",
+        "Core Values": "मूल मूल्यमान्यताहरू",
+        "Humility, Integrity, Academic Diligence, and Mutual Respect.": "विनम्रता, इमानदारी, शैक्षिक लगनशीलता र पारस्परिक सम्मान।",
+        "Principal's Message": "प्रधानाध्यापकको सन्देश",
+        "A Warm Welcome to Students, Parents, and Guardians": "विद्यार्थी, अभिभावक र संरक्षकज्यूहरूमा हार्दिक स्वागत",
+        "Educational Philosophy & Message to Families": "शैक्षिक दर्शन र परिवारजनमा सन्देश",
+        "Govinda Gyawali": "गोविन्द ज्ञवाली",
+        "Principal, Kanti Secondary School": "प्रधानाध्यापक, कान्ति माध्यमिक विद्यालय",
+        "Principal • Kanti Secondary School": "प्रधानाध्यापक • कान्ति माध्यमिक विद्यालय",
+        "Read Full Message": "पूरा सन्देश पढ्नुहोस्",
+        "Update the Principal's full welcome letter, educational philosophy, and portrait directly from the Admin Dashboard.": "प्रधानाध्यापकको पूरा स्वागत पत्र, शैक्षिक दर्शन र तस्बिर प्रशासन ड्यासबोर्डबाट सिधै अद्यावधिक गर्नुहोस्।",
+        "\"Kanti Secondary School, established in the heart of Butwal Sub-metropolitan city in 2010 B.S. to impart quality education for all, is one of the leading government schools. We have been providing qualitative teaching learning opportunity through student friendly environment in both English & Nepali medium from standard Nursery to Twelve. KSS has its own glorious history & educational pride since its establishment, Excellent results in SEE, Grade 11 and 12 in Science, Management, Education & Humanities have deserved its reputation, name and fame in national level. By now KSS has become synonymous with trust, quality, credibility because of its highly qualified, trained, experience & dedicated teaching faculties and responsible & cooperative administrative personnel. This prospectus provides an insight into the world of Kanti. Students are warmly welcomed to join us, at Kanti, the rest is assured you to have a rewarding and enjoyable experience.\"": "\"सबैका लागि गुणस्तरीय शिक्षा प्रदान गर्ने उद्देश्यले वि.सं. २०१० मा बुटवल उपमहानगरपालिकाको मुटुमा स्थापित कान्ति माध्यमिक विद्यालय अग्रणी सरकारी विद्यालयहरूमध्ये एक हो। हामीले नर्सरीदेखि कक्षा १२ सम्म अंग्रेजी र नेपाली दुवै माध्यममा विद्यार्थीमैत्री वातावरणमार्फत गुणस्तरीय शिक्षण-सिकाइ अवसर प्रदान गर्दै आएका छौं। स्थापनाकालदेखि नै कान्ति माध्यमिक विद्यालयको आफ्नै गौरवमय इतिहास र शैक्षिक प्रतिष्ठा रहेको छ; SEE तथा कक्षा ११ र १२ को विज्ञान, व्यवस्थापन, शिक्षा र मानविकी संकायमा हासिल उत्कृष्ट नतिजाले राष्ट्रिय स्तरमै विद्यालयको नाम र प्रतिष्ठा स्थापित गरेको छ। योग्य, तालिमप्राप्त, अनुभवी र समर्पित शिक्षक परिवार तथा जिम्मेवार र सहयोगी प्रशासनिक कर्मचारीहरूका कारण आज कान्ति विश्वास, गुणस्तर र विश्वसनीयताको पर्याय बनेको छ। विद्यार्थीहरूलाई कान्तिमा हार्दिक स्वागत छ—यहाँको शैक्षिक यात्रा फलदायी र आनन्ददायी हुने विश्वास दिलाउँदछौं।\"",
+        "School Leadership": "विद्यालय नेतृत्व",
+        "Vice Principals & School Management Committee": "सहायक प्रधानाध्यापक र विद्यालय व्यवस्थापन समिति",
+        "Vice Principal": "सहायक प्रधानाध्यापक",
+        "Dilip": "दिलिप",
+        "Kedarnath Gnawali": "केदारनाथ ज्ञवाली",
+        "School Management Committee": "विद्यालय व्यवस्थापन समिति",
+        "Governance & Oversight": "सुशासन र विद्यालय अनुगमन",
+        "Structured Learning from Montessori to Grade 12": "मोन्टेसरीदेखि कक्षा १२ सम्मको व्यवस्थित शिक्षण",
+        "Academic Programs (Montessori to Grade 12)": "शैक्षिक कार्यक्रमहरू (मोन्टेसरीदेखि कक्षा १२)",
+        "Five progressive academic stages aligned with national educational standards.": "राष्ट्रिय शैक्षिक मापदण्डअनुरूप पाँच क्रमिक शैक्षिक तहहरू।",
+        "Five progressive stages of public education designed for conceptual clarity, practical skills, and character formation.": "वैचारिक स्पष्टता, व्यावहारिक सीप र चरित्र निर्माणका लागि तयार गरिएका सार्वजनिक शिक्षाका पाँच क्रमिक तहहरू।",
+        "View Admission Eligibility": "भर्ना योग्यता हेर्नुहोस्",
+        "View Admission Requirements": "भर्ना आवश्यकताहरू हेर्नुहोस्",
+        "Montessori – UKG": "मोन्टेसरी – युकेजी",
+        "Early Childhood Education": "प्रारम्भिक बाल शिक्षा",
+        "Foundational literacy, numeracy, social habits, and guided play in a safe, attentive classroom environment.": "सुरक्षित र ध्यानपूर्ण कक्षाकोठा वातावरणमा आधारभूत साक्षरता, गणना, सामाजिक बानी र निर्देशित खेलकुद।",
+        "Foundational language development, early numeracy, creative expression, and social habits in an attentive, child-friendly classroom setting.": "बालमैत्री कक्षाकोठामा आधारभूत भाषा विकास, प्रारम्भिक गणना, सिर्जनात्मक अभिव्यक्ति र सामाजिक बानीको विकास।",
+        "Grade 1 – Grade 5": "कक्षा १ – कक्षा ५",
+        "Primary Education": "प्राथमिक शिक्षा",
+        "Core language arts, mathematics, environmental science, and moral values designed to build strong study habits.": "बलियो अध्ययन बानी विकास गर्न भाषा, गणित, वातावरण विज्ञान र नैतिक मूल्यमान्यतामा आधारित शिक्षा।",
+        "Structured literacy in Nepali and English, foundational mathematics, environmental studies, and moral education to build confident study habits.": "आत्मविश्वासी अध्ययन बानी निर्माणका लागि नेपाली र अंग्रेजीमा व्यवस्थित साक्षरता, आधारभूत गणित, वातावरण अध्ययन र नैतिक शिक्षा।",
+        "Grade 6 – Grade 8": "कक्षा ६ – कक्षा ८",
+        "Lower Secondary Education": "निम्न माध्यमिक शिक्षा",
+        "Broadening analytical thinking across sciences, social studies, computer literacy, and co-curricular participation.": "विज्ञान, सामाजिक अध्ययन, कम्प्युटर साक्षरता र सह-पाठ्यक्रम सहभागितामार्फत विश्लेषणात्मक सोचको विस्तार।",
+        "Strengthening analytical reasoning across sciences, mathematics, social studies, and computer literacy with regular project work.": "नियमित परियोजना कार्यसहित विज्ञान, गणित, सामाजिक अध्ययन र कम्प्युटर साक्षरतामा विश्लेषणात्मक तर्कशक्ति सुदृढीकरण।",
+        "Grade 9 – Grade 10": "कक्षा ९ – कक्षा १०",
+        "Secondary Education": "माध्यमिक शिक्षा",
+        "Focused academic preparation supported by practical laboratory sessions, library research, and regular assessments.": "प्रयोगात्मक प्रयोगशाला अभ्यास, पुस्तकालय अध्ययन र नियमित मूल्याङ्कनसहित केन्द्रित शैक्षिक तयारी।",
+        "Comprehensive academic preparation supported by science laboratory practicals, library research, and periodic evaluations.": "विज्ञान प्रयोगशाला अभ्यास, पुस्तकालय अनुसन्धान र आवधिक मूल्याङ्कनसहितको समग्र शैक्षिक तयारी।",
+        "Grade 11 – Grade 12": "कक्षा ११ – कक्षा १२",
+        "Higher Secondary": "उच्च माध्यमिक",
+        "Higher Secondary Education": "उच्च माध्यमिक शिक्षा",
+        "Specialized streams and university-readiness guidance tailored to student aptitudes.": "विद्यार्थीको क्षमताअनुसार विशेष संकाय र विश्वविद्यालय तयारी मार्गदर्शन।",
+        "Specialized academic streams preparing students for higher education and professional pathways.": "उच्च शिक्षा र व्यावसायिक मार्गका लागि विद्यार्थीहरूलाई तयार पार्ने विशेष शैक्षिक संकायहरू।",
+        "Laboratories & Infrastructure": "प्रयोगशाला र पूर्वाधार",
+        "Four Specialized Laboratories": "चार विशेष प्रयोगशालाहरू",
+        "Physics Lab": "भौतिकशास्त्र प्रयोगशाला",
+        "Equipped with optics, mechanics, and electrical apparatus for hands-on secondary and Grade 11–12 physics experiments.": "माध्यमिक र कक्षा ११–१२ का प्रयोगात्मक अभ्यासका लागि प्रकाशिकी, यान्त्रिकी र विद्युतीय उपकरणहरूले सुसज्जित।",
+        "Chemistry Lab": "रसायनशास्त्र प्रयोगशाला",
+        "Ventilated workstations with titration setups, reagents, and safety gear for qualitative and quantitative practicals.": "गुणात्मक र मात्रात्मक प्रयोगका लागि टाइट्रेसन सेटअप, रसायन र सुरक्षा सामग्रीसहितको हावादार प्रयोगशाला।",
+        "Biology Lab": "जीवविज्ञान प्रयोगशाला",
+        "Well-lit lab featuring microscopes, anatomical models, and preserved specimens for botany and zoology study.": "वनस्पतिशास्त्र र प्राणीशास्त्र अध्ययनका लागि माइक्रोस्कोप, शारीरिक नमुना र संरक्षित नमूनाहरू भएको उज्यालो प्रयोगशाला।",
+        "Computer Lab": "कम्प्युटर प्रयोगशाला",
+        "Modern networked computers supporting programming, digital literacy, and IT practical sessions.": "प्रोग्रामिङ, डिजिटल साक्षरता र सूचना प्रविधि अभ्यासका लागि आधुनिक नेटवर्कयुक्त कम्प्युटरहरू।",
+        "Click Photo to Zoom": "जुम गर्न फोटोमा क्लिक गर्नुहोस्",
+        "Campus Services & Amenities": "परिसर सेवा र सुविधाहरू",
+        "Laboratories, Libraries, Canteens & Buses": "प्रयोगशाला, पुस्तकालय, चमेनागृह र बस सेवा",
+        "Complete operational details, timings, and student support facilities available across Kanti Secondary School.": "कान्ति माध्यमिक विद्यालयमा उपलब्ध सम्पूर्ण सेवा, समयतालिका र विद्यार्थी सहयोग सुविधाहरूको विवरण।",
+        "Complete operational details, schedules, safety standards, and student support facilities across Kanti Secondary School.": "कान्ति माध्यमिक विद्यालयभरि उपलब्ध सम्पूर्ण सञ्चालन विवरण, समयतालिका, सुरक्षा मापदण्ड र विद्यार्थी सहयोग सुविधाहरू।",
+        "Enquire at School Office": "विद्यालय कार्यालयमा सोधपुछ गर्नुहोस्",
+        "Transport & Facility Enquiry": "यातायात र सुविधा सोधपुछ",
+        "All Services": "सबै सेवाहरू",
+        "Practical Learning": "प्रयोगात्मक सिकाइ",
+        "Laboratories": "प्रयोगशालाहरू",
+        "4 Specialized Labs": "४ विशेष प्रयोगशाला",
+        "Dedicated Physics, Chemistry, Biology, and Computer Science laboratories equipped for hands-on curriculum experiments from Secondary through Grade 12.": "माध्यमिकदेखि कक्षा १२ सम्मका पाठ्यक्रम प्रयोगका लागि समर्पित भौतिकशास्त्र, रसायनशास्त्र, जीवविज्ञान र कम्प्युटर प्रयोगशालाहरू।",
+        "Departments": "विभागहरू",
+        "Physics, Chemistry, Biology & IT/Computer": "भौतिकशास्त्र, रसायनशास्त्र, जीवविज्ञान र सूचना प्रविधि",
+        "Equipment & Safety": "उपकरण र सुरक्षा",
+        "Lab coats, safety kits & supervised practicals": "ल्याब कोट, सुरक्षा किट र निरीक्षित प्रयोग",
+        "Academic Resource": "शैक्षिक स्रोत",
+        "Libraries": "पुस्तकालय",
+        "Quiet Study Hall": "शान्त अध्ययन कक्ष",
+        "Well-stocked central library and reading room offering curriculum textbooks, NEB/SEE reference guides, Nepali & English literature, and daily newspapers.": "पाठ्यपुस्तक, NEB/SEE सन्दर्भ सामग्री, नेपाली तथा अंग्रेजी साहित्य र दैनिक पत्रपत्रिकाहरू उपलब्ध समृद्ध केन्द्रीय पुस्तकालय।",
+        "Collection": "संग्रह",
+        "Textbooks, Reference Volumes & Periodicals": "पाठ्यपुस्तक, सन्दर्भ ग्रन्थ र पत्रपत्रिका",
+        "Borrowing Policy": "पुस्तक लिने नियम",
+        "Student ID card borrowing & reading desks": "विद्यार्थी परिचयपत्रबाट पुस्तक र अध्ययन डेस्क",
+        "Dining & Nutrition": "भोजन र पोषण",
+        "Canteens": "चमेनागृह",
+        "100+ Seating": "१००+ सिट क्षमता",
+        "Clean, supervised campus dining hall serving freshly prepared, hygienic Nepali meals, warm tiffin snacks, and filtered drinking water at student-friendly rates.": "सुलभ दरमा ताजा, स्वच्छ नेपाली खाना, तातो खाजा र शुद्ध पिउने पानी उपलब्ध गराउने व्यवस्थित चमेनागृह।",
+        "Hygiene Standard": "सरसफाइ मापदण्ड",
+        "Daily inspection, RO water & clean kitchen": "दैनिक निरीक्षण, RO पानी र सफा भान्सा",
+        "Menu Focus": "मेनु विशेषता",
+        "Nutritious lunches, tea & seasonal snacks": "पौष्टिक खाना, चिया र मौसमी खाजा",
+        "Student Transport": "विद्यार्थी यातायात",
+        "Buses": "विद्यालय बसहरू",
+        "Sunwal · Saljhandi · Manigram": "सुनवल · सालझन्डी · मणिग्राम",
+        "Reliable school bus service covering Butwal and surrounding corridors: East side up to Sunwal, West side up to Saljhandi and Gargarey, and South side up to Manigram.": "बुटवल र आसपासका क्षेत्र समेट्ने भरपर्दो विद्यालय बस सेवा: पूर्वमा सुनवलसम्म, पश्चिममा सालझन्डी र गरगरेसम्म, र दक्षिणमा मणिग्रामसम्म।",
+        "Route Coverage": "बस रुट क्षेत्र",
+        "East: up to Sunwal · West: up to Saljhandi & Gargarey · South: up to Manigram": "पूर्व: सुनवलसम्म · पश्चिम: सालझन्डी र गरगरेसम्म · दक्षिण: मणिग्रामसम्म",
+        "Safety & Staff": "सुरक्षा र कर्मचारी",
+        "Verified drivers, helpers & first-aid kits": "प्रमाणित चालक, सहचालक र प्राथमिक उपचार किट",
+        "Campus Facilities & Blocks": "परिसर सुविधा र भवनहरू",
+        "Biology Lab, Montessori Block & Student Hostels": "जीवविज्ञान प्रयोगशाला, मोन्टेसरी ब्लक र छात्रावास",
+        "Science Wing": "विज्ञान विभाग",
+        "2 Photos · Slide & Click to Zoom": "२ तस्बिर · स्लाइड र जुम गर्नुहोस्",
+        "Biology Laboratory (Bio Labs)": "जीवविज्ञान प्रयोगशाला (बायो ल्याब)",
+        "Spacious, well-lit Biology Lab equipped with microscopes, anatomical models, botanical & zoological charts, wet-lab sinks, and digital display for Grade 9–12 practicals.": "कक्षा ९–१२ का प्रयोगका लागि माइक्रोस्कोप, शारीरिक नमुना, वनस्पति र प्राणी चार्ट, सिंक र डिजिटल डिस्प्लेसहितको फराकिलो जीवविज्ञान प्रयोगशाला।",
+        "Central Library & Reading Room": "केन्द्रीय पुस्तकालय र अध्ययन कक्ष",
+        "Well-stocked central library offering curriculum textbooks, SEE/NEB reference volumes, Nepali & English literature, and quiet reading tables for students.": "पाठ्यपुस्तक, SEE/NEB सन्दर्भ पुस्तक, नेपाली र अंग्रेजी साहित्य तथा शान्त अध्ययन टेबलहरू भएको समृद्ध केन्द्रीय पुस्तकालय।",
+        "Early Childhood Wing": "प्रारम्भिक बाल विभाग",
+        "Kanti Montessori Block": "कान्ति मोन्टेसरी ब्लक",
+        "Dedicated child-friendly Montessori wing featuring bright classrooms and the campus Mathematical Park to nurture curiosity, play-based learning, and foundational numeracy.": "जिज्ञासा, खेलमा आधारित सिकाइ र आधारभूत गणना विकास गर्न उज्यालो कक्षाकोठा र गणितीय पार्कसहितको बालमैत्री मोन्टेसरी ब्लक।",
+        "Student Residence": "विद्यार्थी आवास",
+        "Boys' Hostel": "छात्र छात्रावास",
+        "Clean, disciplined residential block for male students with dedicated warden supervision, structured evening study hours, purified drinking water, and hygienic dining.": "वार्डनको निगरानी, नियमित साँझको अध्ययन समय, शुद्ध पिउने पानी र स्वच्छ भोजनसहितको अनुशासित छात्र छात्रावास।",
+        "Safe & Secure": "सुरक्षित र भरपर्दो",
+        "Girls' Hostel": "छात्रा छात्रावास",
+        "Safe, supportive residential facility for female students featuring 24/7 warden care, quiet study rooms, nutritious meals, and a welcoming campus environment.": "२४सै घण्टा वार्डन हेरचाह, शान्त अध्ययन कक्ष, पौष्टिक भोजन र सुरक्षित परिसर वातावरणसहितको छात्रा छात्रावास।",
+        "Campus Tour · Video": "परिसर भ्रमण · भिडियो",
+        "Mathematical Park": "गणितीय पार्क",
+        "Video with Sound": "आवाजसहितको भिडियो",
+        "Official News & Notices": "आधिकारिक समाचार र सूचना",
+        "View All Notices": "सबै सूचना हेर्नुहोस्",
+        "73rd School Anniversary • Ongoing Event": "७३औं विद्यालय वार्षिकोत्सव • चलिरहेको कार्यक्रम",
+        "School Anniversary • Ongoing Event": "विद्यालय वार्षिकोत्सव • चलिरहेको कार्यक्रम",
+        "Poush 1": "पुस १",
+        "Bhajan Competition and Special Performance by Rudragan": "भजन प्रतियोगिता र रुद्रगणको विशेष प्रस्तुति",
+        "On the eve of its 73rd anniversary, Kanti Secondary School, Butwal warmly invites students, parents, teachers, alumni and the community to a day of devotional music — starting with a school-level bhajan competition (9:30 AM) and concluding with a special bhajan performance by Rudragan (5:01 PM) at the school premises.": "७३औं वार्षिकोत्सवको पूर्वसन्ध्यामा कान्ति माध्यमिक विद्यालय, बुटवलले विद्यार्थी, अभिभावक, शिक्षक, पूर्वविद्यार्थी तथा सम्पूर्ण समुदायलाई बिहान ९:३० बजे विद्यालय स्तरीय भजन प्रतियोगिता र साँझ ५:०१ बजे रुद्रगणको विशेष भजन प्रस्तुतिमा हार्दिक आमन्त्रण गर्दछ।",
+        "On the eve of its 73rd anniversary, Kanti Secondary School, Butwal warmly invites students, parents, teachers, alumni and the community to a day of devotional music. The celebration begins in the morning with a school-level bhajan competition (9:30 AM) and continues in the evening with a special bhajan performance by Rudragan (5:01 PM) at the school premises.": "७३औं वार्षिकोत्सवको पूर्वसन्ध्यामा कान्ति माध्यमिक विद्यालय, बुटवलले विद्यार्थी, अभिभावक, शिक्षक, पूर्वविद्यार्थी र समुदायलाई भक्ति सङ्गीतमय कार्यक्रममा हार्दिक आमन्त्रण गर्दछ। बिहान ९:३० बजे विद्यालय स्तरीय भजन प्रतियोगिता र साँझ ५:०१ बजे रुद्रगणको विशेष भजन प्रस्तुति विद्यालय परिसरमा हुनेछ।",
+        "Date: Poush 1 • School-Level Bhajan Competition: 9:30 AM • Special Bhajan by Rudragan: 5:01 PM • Venue: School premises, Kanti Secondary School, Butwal.": "मिति: पुस १ • विद्यालय स्तरीय भजन प्रतियोगिता: बिहान ९:३० बजे • रुद्रगणको विशेष भजन: साँझ ५:०१ बजे • स्थान: विद्यालय परिसर, कान्ति माध्यमिक विद्यालय, बुटवल।",
+        "Events & Activities": "कार्यक्रम र गतिविधिहरू",
+        "Ongoing Events": "चलिरहेका कार्यक्रमहरू",
+        "Ongoing Event": "चलिरहेको कार्यक्रम",
+        "73rd Anniversary Eve": "७३औं वार्षिकोत्सव पूर्वसन्ध्या",
+        "73rd Anniversary Notice": "७३औं वार्षिकोत्सव सूचना",
+        "73rd Annual Function of School": "विद्यालयको ७३औं वार्षिक समारोह",
+        "Poush 1 · 9:30 AM & 5:01 PM": "पुस १ · बिहान ९:३० र साँझ ५:०१ बजे",
+        "Bhajan Competition & Rudragan": "भजन प्रतियोगिता र रुद्रगण",
+        "School-Level Bhajan Competition at 9:30 AM followed by Special Bhajan by Rudragan at 5:01 PM at Kanti Secondary School premises.": "बिहान ९:३० बजे विद्यालय स्तरीय भजन प्रतियोगिता र साँझ ५:०१ बजे कान्ति माध्यमिक विद्यालय परिसरमा रुद्रगणको विशेष भजन प्रस्तुति।",
+        "Academic": "शैक्षिक",
+        "Monthly": "मासिक",
+        "Parent-Teacher Meet": "अभिभावक-शिक्षक भेटघाट",
+        "Reviewing student progress and upcoming academic milestones.": "विद्यार्थीको प्रगति र आगामी शैक्षिक लक्ष्यहरूको समीक्षा।",
+        "Sports & Culture": "खेलकुद र संस्कृति",
+        "Annual": "वार्षिक",
+        "Annual Sports Week": "वार्षिक खेलकुद सप्ताह",
+        "Inter-house athletics, quiz, and cultural presentations.": "अन्तर-सदन एथलेटिक्स, हाजिरीजवाफ र सांस्कृतिक प्रस्तुतिहरू।",
+        "Continue to Website": "वेबसाइटमा जानुहोस्",
+        "Search announcements, filter by category, download official PDF circulars, or browse archived notices.": "सूचनाहरू खोज्नुहोस्, वर्गअनुसार छान्नुहोस्, आधिकारिक PDF परिपत्र डाउनलोड गर्नुहोस् वा पुराना सूचनाहरू हेर्नुहोस्।",
+        "Search notices": "सूचना खोज्नुहोस्",
+        "Search notices by title or keyword...": "शीर्षक वा शब्दद्वारा सूचना खोज्नुहोस्...",
+        "All": "सबै",
+        "Admission": "भर्ना",
+        "Examination": "परीक्षा",
+        "Important": "महत्त्वपूर्ण",
+        "Archive": "अभिलेख",
+        "No notices found in this category": "यस वर्गमा कुनै सूचना फेला परेन",
+        "There are currently no notices matching your selection. Please check back soon or view all notices.": "तपाईंको छनोटसँग मिल्ने सूचना हाल उपलब्ध छैन। कृपया पछि जाँच गर्नुहोस् वा सबै सूचना हेर्नुहोस्।",
+        "Show All Notices": "सबै सूचना देखाउनुहोस्",
+        "Admissions & Enquiries": "भर्ना र सोधपुछ",
+        "Begin Your Child's Journey at Kanti Secondary School": "कान्ति माध्यमिक विद्यालयबाट तपाईंको नानीबाबुको शैक्षिक यात्रा सुरु गर्नुहोस्",
+        "Applications and admission enquiries are open for Montessori through Grade 12. Submit an enquiry online or visit our school office in Rupandehi-4, Butwal.": "मोन्टेसरीदेखि कक्षा १२ सम्मका लागि भर्ना आवेदन र सोधपुछ खुला छ। अनलाइन सोधपुछ पठाउनुहोस् वा रुपन्देही-४, बुटवलस्थित विद्यालय कार्यालयमा सम्पर्क गर्नुहोस्।",
+        "Submit Admission Enquiry": "भर्ना सोधपुछ पठाउनुहोस्",
+        "Official School Office": "आधिकारिक विद्यालय कार्यालय",
+        "Admissions & Registration": "भर्ना र दर्ता",
+        "Enquiries and registration guidance for Montessori through Grade 12. Submit an admission enquiry below and our school office will respond.": "मोन्टेसरीदेखि कक्षा १२ सम्मका लागि भर्ना सोधपुछ र दर्ता मार्गदर्शन। तल भर्ना सोधपुछ पठाउनुहोस्, विद्यालय कार्यालयले प्रतिक्रिया दिनेछ।",
+        "Eligibility & Admission Process": "योग्यता र भर्ना प्रक्रिया",
+        "Submit the online Admission Enquiry Form or collect a form at the school office.": "अनलाइन भर्ना सोधपुछ फारम बुझाउनुहोस् वा विद्यालय कार्यालयबाट फारम लिनुहोस्।",
+        "Specify age requirements for Montessori–UKG, previous grade transcripts for Grades 1–10, and SEE/stream criteria for Grades 11–12.": "मोन्टेसरी–युकेजीका लागि उमेर मापदण्ड, कक्षा १–१० का लागि अघिल्लो कक्षाको लब्धाङ्कपत्र र कक्षा ११–१२ का लागि SEE/संकाय मापदण्ड उल्लेख गर्नुहोस्।",
+        "Complete student placement interaction as scheduled by the Admissions Committee.": "भर्ना समितिले तोकेको समयमा विद्यार्थी मूल्याङ्कन अन्तरक्रिया पूरा गर्नुहोस्।",
+        "Present required academic and identity documents for verification.": "प्रमाणीकरणका लागि आवश्यक शैक्षिक र परिचय कागजातहरू पेश गर्नुहोस्।",
+        "Confirm enrollment at the school administration desk.": "विद्यालय प्रशासन डेस्कमा भर्ना सुनिश्चित गर्नुहोस्।",
+        "Required Documents": "आवश्यक कागजातहरू",
+        "Birth Registration Certificate (Copy)": "जन्म दर्ता प्रमाणपत्र (प्रतिलिपि)",
+        "Previous Academic Marksheet / Grade Sheet": "अघिल्लो शैक्षिक लब्धाङ्कपत्र / ग्रेड सिट",
+        "Transfer Certificate & Character Certificate from previous school": "अघिल्लो विद्यालयको स्थानान्तरण र चारित्रिक प्रमाणपत्र",
+        "Recent Passport-Size Photographs of the Student": "विद्यार्थीको हालसालै खिचिएको पासपोर्ट साइजको फोटो",
+        "Important Dates": "महत्त्वपूर्ण मितिहरू",
+        "Form distribution, entrance interaction dates, and session start dates are published via the Admin Dashboard and Notice Board.": "फारम वितरण, प्रवेश अन्तरक्रिया मिति र शैक्षिक सत्र सुरु हुने मिति सूचना पाटीमार्फत प्रकाशित गरिन्छ।",
+        "Admission Enquiry Form": "भर्ना सोधपुछ फारम",
+        "Enquiries are stored securely for review by the school administration. No online fee payment is collected on this website.": "सोधपुछहरू विद्यालय प्रशासनको समीक्षाका लागि सुरक्षित राखिन्छन्। यस वेबसाइटमा कुनै अनलाइन शुल्क लिइँदैन।",
+        "Student Full Name": "विद्यार्थीको पूरा नाम",
+        "Enter student's full name": "विद्यार्थीको पूरा नाम लेख्नुहोस्",
+        "Parent / Guardian Name": "अभिभावक / संरक्षकको नाम",
+        "Enter parent or guardian's name": "अभिभावक वा संरक्षकको नाम लेख्नुहोस्",
+        "Phone Number": "फोन नम्बर",
+        "e.g. 98XXXXXXXX": "जस्तै: 98XXXXXXXX",
+        "Applying Grade": "आवेदन गर्ने कक्षा",
+        "Select Grade": "कक्षा छान्नुहोस्",
+        "Montessori": "मोन्टेसरी",
+        "Nursery": "नर्सरी",
+        "LKG": "एलकेजी",
+        "UKG": "युकेजी",
+        "Grade 1": "कक्षा १",
+        "Grade 2": "कक्षा २",
+        "Grade 3": "कक्षा ३",
+        "Grade 4": "कक्षा ४",
+        "Grade 5": "कक्षा ५",
+        "Grade 6": "कक्षा ६",
+        "Grade 7": "कक्षा ७",
+        "Grade 8": "कक्षा ८",
+        "Grade 9": "कक्षा ९",
+        "Grade 10": "कक्षा १०",
+        "Grade 11 – Science": "कक्षा ११ – विज्ञान",
+        "Grade 11 – Management": "कक्षा ११ – व्यवस्थापन",
+        "Grade 11 – Humanities": "कक्षा ११ – मानविकी",
+        "Grade 11 – Education": "कक्षा ११ – शिक्षा",
+        "Grade 12 – Science": "कक्षा १२ – विज्ञान",
+        "Grade 12 – Management": "कक्षा १२ – व्यवस्थापन",
+        "Grade 12 – Humanities": "कक्षा १२ – मानविकी",
+        "Grade 12 – Education": "कक्षा १२ – शिक्षा",
+        "Message / Questions": "सन्देश / जिज्ञासा",
+        "Share any questions regarding admission or previous schooling...": "भर्ना वा अघिल्लो अध्ययनसम्बन्धी कुनै जिज्ञासा भए लेख्नुहोस्...",
+        "Contact Kanti Secondary School": "कान्ति माध्यमिक विद्यालयमा सम्पर्क गर्नुहोस्",
+        "Reach our school administration office in Rupandehi-4, Butwal, Lumbini Province, Nepal.": "रुपन्देही-४, बुटवल, लुम्बिनी प्रदेश, नेपालस्थित हाम्रो विद्यालय प्रशासन कार्यालयमा सम्पर्क गर्नुहोस्।",
+        "Official Contact Information": "आधिकारिक सम्पर्क विवरण",
+        "School Location Map": "विद्यालयको नक्सा स्थान",
+        "Open in Google Maps": "गुगल म्यापमा खोल्नुहोस्",
+        "Contact Enquiry Form": "सम्पर्क सोधपुछ फारम",
+        "Send a Message": "सन्देश पठाउनुहोस्",
+        "Messages submitted here are stored for review by the school administration.": "यहाँ पठाइएका सन्देशहरू विद्यालय प्रशासनको समीक्षाका लागि सुरक्षित राखिन्छन्।",
+        "Full Name": "पूरा नाम",
+        "Enter your full name": "तपाईंको पूरा नाम लेख्नुहोस्",
+        "Email Address": "इमेल ठेगाना",
+        "you@example.com": "you@example.com",
+        "Contact Number": "सम्पर्क नम्बर",
+        "Optional phone number": "वैकल्पिक फोन नम्बर",
+        "Subject": "विषय",
+        "Reason for enquiry": "सोधपुछको कारण",
+        "Message": "सन्देश",
+        "Write your message here...": "आफ्नो सन्देश यहाँ लेख्नुहोस्...",
+        "Send Message": "सन्देश पठाउनुहोस्",
+        "Tel: +977-71-540135": "फोन: +९७७-७१-५४०१३५",
+        "Mobile: +977-9847071211": "मोबाइल: +९७७-९८४७०७१२११",
+        "Web: kanti.edu.np": "वेब: kanti.edu.np",
+        "Kanti Secondary School — Facebook Page": "कान्ति माध्यमिक विद्यालय — फेसबुक पेज",
+        "Clubs & Societies": "क्लब र समाजहरू",
+        "Student Clubs & Societies": "विद्यार्थी क्लब र समाजहरू",
+        "Kanti Student Club & Kanti Science Club": "कान्ति विद्यार्थी क्लब र कान्ति विज्ञान क्लब",
+        "Our Official School Clubs": "हाम्रा आधिकारिक विद्यालय क्लबहरू",
+        "Co-curricular clubs fostering leadership, scientific curiosity, community service, and cultural expression across Montessori to Grade 12.": "मोन्टेसरीदेखि कक्षा १२ सम्म नेतृत्व, वैज्ञानिक जिज्ञासा, सामुदायिक सेवा र सांस्कृतिक अभिव्यक्ति प्रवर्द्धन गर्ने सह-पाठ्यक्रम क्लबहरू।",
+        "Student Leadership & Service": "विद्यार्थी नेतृत्व र सेवा",
+        "Leadership & Service": "नेतृत्व र सेवा",
+        "Empowering student leadership, cultural stewardship, peer mentorship, and community service across Kanti Secondary School.": "कान्ति माध्यमिक विद्यालयभरि विद्यार्थी नेतृत्व, सांस्कृतिक संरक्षण, सहपाठी मार्गदर्शन र सामुदायिक सेवालाई सशक्त बनाउँदै।",
+        "Empowering students through leadership, cultural events, community service, and campus-wide collaboration.": "नेतृत्व, सांस्कृतिक कार्यक्रम, सामुदायिक सेवा र विद्यालयस्तरीय सहकार्यमार्फत विद्यार्थीहरूलाई सशक्त बनाउँदै।",
+        "Kanti Student Club coordinates student-led assemblies, cultural celebrations, campus cleanliness initiatives, and peer support programs.": "कान्ति विद्यार्थी क्लबले विद्यार्थी-नेतृत्वका सभा, सांस्कृतिक कार्यक्रम, परिसर सरसफाइ अभियान र सहपाठी सहयोग कार्यक्रमहरू सञ्चालन गर्दछ।",
+        "Building Confident, Service-Minded Students": "आत्मविश्वासी र सेवामुखी विद्यार्थी निर्माण",
+        "Kanti Student Club empowers students across grades to take active leadership roles in school life. The club coordinates morning assemblies, cultural celebrations, campus cleanliness drives, peer support programs, and inter-house debate and literary competitions—building confidence, teamwork, and a spirit of community service.": "कान्ति विद्यार्थी क्लबले सबै कक्षाका विद्यार्थीहरूलाई विद्यालय जीवनमा सक्रिय नेतृत्व लिन प्रेरित गर्दछ। क्लबले बिहानी सभा, सांस्कृतिक उत्सव, परिसर सरसफाइ अभियान, सहपाठी सहयोग कार्यक्रम र अन्तर-सदन वादविवाद तथा साहित्यिक प्रतियोगिताहरू आयोजना गर्दछ।",
+        "Core Activities & Committees": "मुख्य गतिविधि र समितिहरू",
+        "Morning Assembly & Discipline": "बिहानी सभा र अनुशासन",
+        "Community & Eco Drives": "सामुदायिक र वातावरण अभियान",
+        "Cultural & Debate Programs": "सांस्कृतिक र वादविवाद कार्यक्रम",
+        "View Club Page": "क्लब पृष्ठ हेर्नुहोस्",
+        "Official Club Portal": "आधिकारिक क्लब पोर्टल",
+        "Visit This Website": "यो वेबसाइट हेर्नुहोस्",
+        "About This Club": "यस क्लबको बारेमा",
+        "STEM & Innovation": "STEM र नवप्रवर्तन",
+        "STEM & Scientific Inquiry": "STEM र वैज्ञानिक अन्वेषण",
+        "Encouraging scientific inquiry, hands-on experimentation, science exhibitions, and innovation among students.": "विद्यार्थीहरूमा वैज्ञानिक अन्वेषण, प्रयोगात्मक अभ्यास, विज्ञान प्रदर्शनी र नवप्रवर्तनलाई प्रोत्साहन गर्दै।",
+        "Fostering scientific curiosity, hands-on STEM experiments, robotics, and annual science exhibitions at Kanti.": "कान्तिमा वैज्ञानिक जिज्ञासा, प्रयोगात्मक STEM अभ्यास, रोबोटिक्स र वार्षिक विज्ञान प्रदर्शनीको प्रवर्द्धन।",
+        "Exploring Physics, Chemistry, Biology & Computing": "भौतिकशास्त्र, रसायनशास्त्र, जीवविज्ञान र कम्प्युटिङको अन्वेषण",
+        "Kanti Science Club brings curious learners together for laboratory projects, annual science fairs, and inter-school STEM competitions.": "कान्ति विज्ञान क्लबले जिज्ञासु विद्यार्थीहरूलाई प्रयोगशाला परियोजना, वार्षिक विज्ञान मेला र अन्तर-विद्यालय STEM प्रतियोगिताहरूमा एकताबद्ध गर्दछ।",
+        "Kanti Science Club brings curious learners together to explore physics, chemistry, biology, and computing beyond the textbook. Members collaborate on hands-on laboratory experiments, working models, robotics, annual science exhibitions, and district-level STEM quizzes and olympiads.": "कान्ति विज्ञान क्लबले पाठ्यपुस्तकभन्दा बाहिर भौतिकशास्त्र, रसायनशास्त्र, जीवविज्ञान र कम्प्युटिङको अन्वेषण गर्न जिज्ञासु विद्यार्थीहरूलाई एकसाथ ल्याउँछ।",
+        "Club Programs & Exhibitions": "क्लब कार्यक्रम र प्रदर्शनीहरू",
+        "Annual Science Exhibition": "वार्षिक विज्ञान प्रदर्शनी",
+        "Guided Lab Workshops": "निर्देशित प्रयोगशाला कार्यशाला",
+        "Science Quiz & Olympiads": "विज्ञान हाजिरीजवाफ र ओलम्पियाड",
+        "School Memories": "विद्यालयका स्मृतिहरू",
+        "Memories & Milestones": "स्मृति र कोसेढुङ्गाहरू",
+        "Old Memories of School": "विद्यालयका पुराना स्मृतिहरू",
+        "Ask our school assistant about Kanti Secondary School admissions, Grade 11-12 streams, ISO recognition, or campus photos.": "कान्ति माध्यमिक विद्यालयको भर्ना, कक्षा ११–१२ का संकायहरू, ISO मान्यता वा परिसरका तस्बिरबारे हाम्रो विद्यालय सहायकलाई सोध्नुहोस्।",
+        "Ready · Kanti School & Studies": "तयार · कान्ति विद्यालय र अध्ययन",
+        "Ready": "तयार",
+        "School Tutor": "विद्यालय शिक्षक",
+        "Namaste! I'm Kanti AI Assistant. Ask me about Kanti Secondary School (admissions, labs, library, buses, photos) or any school subject (Math, Science, History, English). Non-school topics are politely declined.": "नमस्ते! म कान्ति AI सहायक हुँ। मलाई कान्ति माध्यमिक विद्यालय (भर्ना, प्रयोगशाला, पुस्तकालय, बस, तस्बिर) वा कुनै पनि विद्यालयीय विषय (गणित, विज्ञान, इतिहास, अंग्रेजी) बारे सोध्नुहोस्।",
+        "Namaste! I am Kanti AI. I will help you with school-related questions only, not any other thing rather than this.": "नमस्ते! म कान्ति AI हुँ। म केवल विद्यालय र अध्ययनसम्बन्धी प्रश्नहरूमा मात्र सहयोग गर्दछु।",
+        "Send me picture of Kanti School": "कान्ति विद्यालयको तस्बिर पठाउनुहोस्",
+        "Kanti School · Photo": "कान्ति विद्यालय · तस्बिर",
+        "Here is a photo from Kanti Secondary School featuring the Kanti Students Club and faculty:": "कान्ति विद्यार्थी क्लब र शिक्षकहरूसहित कान्ति माध्यमिक विद्यालयको तस्बिर यहाँ छ:",
+        "Kanti Students Club — Certificate & Award Ceremony": "कान्ति विद्यार्थी क्लब — प्रमाणपत्र तथा पुरस्कार वितरण समारोह",
+        "Solve 2x + 5 = 17": "2x + 5 = 17 हल गर्नुहोस्",
+        "Mathematics · Algebra": "गणित · बीजगणित",
+        "Step-by-step solution for 2x + 5 = 17:": "2x + 5 = 17 को चरणबद्ध हल:",
+        "Grade 11-12 Streams": "कक्षा ११–१२ संकायहरू",
+        "Location & Contact": "स्थान र सम्पर्क",
+        "History & ISO": "इतिहास र ISO",
+        "School Photo": "विद्यालयको तस्बिर",
+        "Ask about Kanti School or any subject...": "कान्ति विद्यालय वा कुनै विषयबारे सोध्नुहोस्...",
+        "Ask Kanti AI a school question": "कान्ति AI लाई विद्यालयीय प्रश्न सोध्नुहोस्",
+        "Ask Kanti a school question": "कान्तिलाई विद्यालयीय प्रश्न सोध्नुहोस्",
+        "Ask a school question (e.g., Solve 3x - 4 = 11, or Principal photo)...": "विद्यालयीय प्रश्न सोध्नुहोस् (जस्तै: 3x - 4 = 11 हल गर्नुहोस्)...",
+        "Clear Chat": "च्याट सफा गर्नुहोस्",
+        "Speak Reply": "जवाफ सुन्नुहोस्",
+        "Answers school & academic questions only": "विद्यालय र शैक्षिक प्रश्नहरूको मात्र जवाफ दिन्छ",
+        "Scope: School & academic subjects only": "दायरा: विद्यालय र शैक्षिक विषय मात्र",
+        "Press Enter to send": "पठाउन Enter थिच्नुहोस्",
+        "Kanti Study Desk": "कान्ति अध्ययन डेस्क",
+        "Kanti is checking your school question...": "कान्तिले तपाईंको विद्यालयीय प्रश्न जाँच गर्दैछ...",
+        "Our School": "हाम्रो विद्यालय",
+        "Campus & Updates": "परिसर र अद्यावधिक",
+        "Connect": "सम्पर्क",
+        "Our Teachers & Staff": "हाम्रा शिक्षक र कर्मचारी",
+        "Facilities & Infrastructure": "सुविधा र पूर्वाधार",
+        "Official Facebook Page": "आधिकारिक फेसबुक पेज",
+        "Government School • Montessori to Grade 12, Rupandehi-4, Butwal, Lumbini Province, Nepal": "सरकारी विद्यालय • मोन्टेसरीदेखि कक्षा १२, रुपन्देही-४, बुटवल, लुम्बिनी प्रदेश, नेपाल",
+        "© 2026 Kanti Secondary School, Butwal, Nepal. All rights reserved.": "© २०२६ कान्ति माध्यमिक विद्यालय, बुटवल, नेपाल। सर्वाधिकार सुरक्षित।",
+        "Developed and Designed by Nabin Sapkota": "नबिन सापकोटाद्वारा विकसित तथा डिजाइन गरिएको",
+        "Developed and Designed by Yuvi and Nabin": "युवी र नबिनद्वारा विकसित तथा डिजाइन गरिएको",
+        "Campus Photo": "परिसर तस्बिर"
+};
+
+      var langBtn = document.getElementById("lang-toggle");
+      var optEn = document.getElementById("lang-opt-en");
+      var optNe = document.getElementById("lang-opt-ne");
+
+      function norm(s) {
+        return (s || "").replace(/\s+/g, " ").trim();
+      }
+
+      function applyLang(lang) {
+        var isNe = lang === "ne";
+        root.setAttribute("lang", isNe ? "ne" : "en");
+        if (optEn && optNe) {
+          optEn.className = isNe
+            ? "px-2 py-1 rounded-full text-on-primary transition-colors"
+            : "px-2 py-1 rounded-full bg-accent text-on-accent transition-colors";
+          optNe.className = isNe
+            ? "px-2 py-1 rounded-full bg-accent text-on-accent transition-colors"
+            : "px-2 py-1 rounded-full text-on-primary transition-colors";
+        }
+        document.querySelectorAll("[data-lang-sync] span").forEach(function (sp) {
+          sp.textContent = isNe ? "नेपाली / EN" : "EN / नेपाली";
+        });
+        var els = document.querySelectorAll("h1, h2, h3, h4, p, a, span, dt, dd, button, label, blockquote, figcaption, li, th, td, option");
+        els.forEach(function (el) {
+          if (el.classList.contains("material-symbols-outlined")) return;
+          if (el.children.length === 0) {
+            if (!el.hasAttribute("data-en")) {
+              var orig = norm(el.textContent);
+              if (dict[orig]) el.setAttribute("data-en", orig);
+            }
+            var enText = el.getAttribute("data-en");
+            if (enText) {
+              el.textContent = isNe ? (dict[enText] || enText) : enText;
+            }
+          } else {
+            Array.prototype.forEach.call(el.childNodes, function (node) {
+              if (node.nodeType === 3) {
+                var raw = node.nodeValue;
+                var n = norm(raw);
+                if (!n) return;
+                if (!node._enText && dict[n]) node._enText = n;
+                if (node._enText) {
+                  var lead = raw.match(/^\s*/)[0];
+                  var trail = raw.match(/\s*$/)[0];
+                  node.nodeValue = lead + (isNe ? (dict[node._enText] || node._enText) : node._enText) + trail;
+                }
+              }
+            });
+          }
+        });
+        document.querySelectorAll("input[placeholder], textarea[placeholder]").forEach(function (inp) {
+          if (!inp.hasAttribute("data-en-ph")) {
+            var ph = norm(inp.getAttribute("placeholder"));
+            if (dict[ph]) inp.setAttribute("data-en-ph", ph);
+          }
+          var enPh = inp.getAttribute("data-en-ph");
+          if (enPh) inp.setAttribute("placeholder", isNe ? (dict[enPh] || enPh) : enPh);
+        });
+      }
+
+      var savedLang = "en"; try { savedLang = localStorage.getItem("kanti-lang") || "en"; } catch (e) {}
+      applyLang(savedLang);
+      if (langBtn) {
+        langBtn.addEventListener("click", function () {
+          var next = root.getAttribute("lang") === "ne" ? "en" : "ne";
+          try { localStorage.setItem("kanti-lang", next); } catch (e) {}
+          applyLang(next);
+        });
+      }
+    })();
+  </script>
 </body></html>
